@@ -11,6 +11,7 @@ import {
   LeadGuest,
   RoomGuestDetails,
   loadDraft,
+  repairDraft,
   saveDraft,
   syncGuestDetailsToRoom,
 } from "@/lib/booking/draft";
@@ -42,8 +43,14 @@ export default function BookingWizard({ settings }: { settings: SiteSettings }) 
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const stored = loadDraft();
-    if (stored && stored.rooms.length > 0) setDraft(stored);
+    const saved = loadDraft();
+    const stored =
+      saved &&
+      repairDraft(
+        saved,
+        settings.priceTable.roomTypes.map((rt) => rt.roomTypeId)
+      );
+    if (stored) setDraft(stored);
     setHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

@@ -87,6 +87,29 @@ export function loadDraft(): BookingDraft | null {
   }
 }
 
+/**
+ * A saved draft can name a room type that has since been removed or replaced.
+ * Move those rooms to the default type, keeping the guests already entered.
+ * Goes back to step 1 when anything changed, so the visitor sees the new room.
+ */
+export function repairDraft(
+  draft: BookingDraft,
+  validRoomTypeIds: string[]
+): BookingDraft | null {
+  if (!Array.isArray(draft.rooms) || draft.rooms.length === 0) return null;
+  if (validRoomTypeIds.length === 0) return null;
+  if (draft.rooms.every((r) => validRoomTypeIds.includes(r.roomTypeId))) return draft;
+  return {
+    ...draft,
+    step: 1,
+    rooms: draft.rooms.map((r) =>
+      validRoomTypeIds.includes(r.roomTypeId)
+        ? r
+        : { ...r, roomTypeId: validRoomTypeIds[0] }
+    ),
+  };
+}
+
 export function saveDraft(draft: BookingDraft): void {
   if (typeof window === "undefined") return;
   try {
