@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { EVENT } from "@/lib/config";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import StickyBookBar from "@/components/StickyBookBar";
+import SiteChrome from "@/components/SiteChrome";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -52,10 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${playfair.variable} ${cormorant.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-navy">
-        <SiteHeader />
-        <main className="flex-1 pb-24 md:pb-0">{children}</main>
-        <SiteFooter />
-        <StickyBookBar />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

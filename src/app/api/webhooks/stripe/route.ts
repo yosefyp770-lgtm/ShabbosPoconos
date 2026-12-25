@@ -10,7 +10,8 @@ async function markPaidAndReleaseHolds(
   db: ReturnType<typeof supabaseAdmin>,
   bookingId: string,
   stripeSessionId: string,
-  amountReceivedCents: number
+  amountReceivedCents: number,
+  paymentIntentId: string | null
 ) {
   const { data: holds } = await db
     .from("room_holds")
@@ -67,7 +68,7 @@ async function markPaidAndReleaseHolds(
     amount_cents: amountReceivedCents,
     method: "card",
     status: "paid",
-    stripe_payment_intent_id: null,
+    stripe_payment_intent_id: paymentIntentId,
   });
 
   if (anyFlagged) {
@@ -120,7 +121,8 @@ export async function POST(req: Request) {
           db,
           bookingId,
           session.id,
-          session.amount_total ?? 0
+          session.amount_total ?? 0,
+          typeof session.payment_intent === "string" ? session.payment_intent : null
         );
 
         const { sendBookingEmails } = await import("@/lib/email/sendBookingEmails");

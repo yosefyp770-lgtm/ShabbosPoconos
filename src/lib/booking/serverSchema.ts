@@ -30,6 +30,15 @@ export const LeadGuestSchema = z.object({
   address: z.string().trim().min(1).max(300),
 });
 
+/** Admin manual bookings only require the lead's name and phone up front. */
+export const ManualLeadGuestSchema = z.object({
+  firstName: z.string().trim().min(1).max(100),
+  lastName: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(200).or(z.literal("")),
+  phone: z.string().trim().min(7).max(40),
+  address: z.string().trim().max(300).optional().default(""),
+});
+
 export const BookingNotesSchema = z.object({
   allergies: z.string().trim().max(2000),
   seatingRequests: z.string().trim().max(2000),
@@ -47,3 +56,20 @@ export const BookingDraftSchema = z.object({
 });
 
 export type ValidatedBookingDraft = z.infer<typeof BookingDraftSchema>;
+
+export const ManualBookingSchema = z.object({
+  rooms: z.array(RoomSelectionSchema).min(1).max(20),
+  guestDetails: z.record(z.string(), RoomGuestDetailsSchema),
+  lead: ManualLeadGuestSchema,
+  notes: BookingNotesSchema.partial().default({}),
+  discountCents: z.number().int().min(0).max(10_000_00).default(0),
+  discountReason: z.string().trim().max(500).optional().default(""),
+  sendConfirmationEmail: z.boolean().default(false),
+  payment: z
+    .object({
+      amountCents: z.number().int().min(0),
+      method: z.enum(["card", "cash", "check", "zelle", "other"]),
+      note: z.string().trim().max(500).optional().default(""),
+    })
+    .optional(),
+});
