@@ -3,10 +3,10 @@ import { EVENT } from "@/lib/config";
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-navy text-cream/80">
+    <footer className="bg-navy text-cream/80 pb-20 md:pb-0">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 grid gap-8 sm:grid-cols-3">
         <div>
-          <p className="font-display text-xl text-cream">{EVENT.name}</p>
+          <p className="font-title text-3xl text-cream">{EVENT.name}</p>
           <p className="font-accent text-gold mt-1">{EVENT.tagline}</p>
         </div>
         <div className="label text-xs leading-7">
@@ -25,7 +25,7 @@ export default function SiteFooter() {
           </a>
           <a
             href={EVENT.emailHref}
-            className="flex items-center min-h-11 py-2 hover:text-gold"
+            className="flex items-center min-h-11 py-2 normal-case tracking-normal hover:text-gold"
           >
             {EVENT.email}
           </a>
@@ -40,7 +40,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="gold-rule opacity-40" />
-      <p className="text-center text-xs py-4 text-cream/50">
+      <p className="text-center text-xs py-4 text-cream/70">
         &copy; {new Date().getFullYear()} {EVENT.name}
       </p>
     </footer>

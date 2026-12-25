@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { EVENT } from "@/lib/config";
 
 const FAQS = [
   {
@@ -31,29 +30,29 @@ const FAQS = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
-      <div className="text-center mb-10">
-        <h2 className="font-display text-3xl sm:text-4xl text-navy">
-          Frequently Asked Questions
-        </h2>
-        <div className="gold-rule w-24 mx-auto mt-4" />
-      </div>
-      <div className="space-y-3">
+    <section
+      id="faq"
+      className="mx-auto grid max-w-6xl scroll-mt-16 gap-8 px-5 pb-20 sm:px-6 sm:pb-28 lg:grid-cols-12"
+    >
+      <h2 className="font-title text-5xl text-navy sm:text-6xl lg:col-span-4">
+        Good to know
+      </h2>
+      <div className="border-b border-gold/60 lg:col-span-8">
         {FAQS.map((item) => (
           <details
             key={item.q}
-            className="group border border-gold/30 rounded-sm bg-white/40 open:bg-white/70"
+            className="group border-t border-gold/60"
           >
-            <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 font-medium text-navy">
+            <summary className="cursor-pointer font-display flex min-h-14 list-none items-center justify-between gap-4 py-4 text-lg text-navy">
               {item.q}
               <span
                 aria-hidden
-                className="text-gold text-lg transition-transform group-open:rotate-45"
+                className="font-body text-2xl text-gold-dark transition-transform group-open:rotate-45"
               >
                 +
               </span>
             </summary>
-            <div className="px-5 pb-4 text-navy/80 text-sm leading-relaxed">
+            <div className="max-w-2xl pb-6 text-lg leading-relaxed text-navy/85">
               {item.a}{" "}
               {item.link && (
                 <Link
@@ -67,17 +66,6 @@ export default function FAQ() {
           </details>
         ))}
       </div>
-      <p className="text-center text-sm text-navy/60 mt-8">
-        Have another question? Reach us at{" "}
-        <a href={EVENT.phoneHref} className="underline underline-offset-4">
-          {EVENT.phone}
-        </a>{" "}
-        or{" "}
-        <a href={EVENT.emailHref} className="underline underline-offset-4">
-          {EVENT.email}
-        </a>
-        .
-      </p>
     </section>
   );
 }

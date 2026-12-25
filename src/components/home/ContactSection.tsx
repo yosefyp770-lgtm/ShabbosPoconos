@@ -1,30 +1,24 @@
+import Link from "next/link";
 import { EVENT } from "@/lib/config";
 
 export default function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="bg-navy text-cream py-16 text-center"
-    >
-      <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        <h2 className="font-display text-3xl sm:text-4xl">
-          Questions? We&apos;re happy to help.
-        </h2>
-        <div className="gold-rule w-24 mx-auto mt-4 mb-8 opacity-60" />
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href={EVENT.phoneHref}
-            className="label text-sm bg-gold text-navy font-semibold px-8 py-4 rounded-sm hover:bg-gold-soft transition-colors min-h-11 flex items-center justify-center gap-2"
-          >
-            Call {EVENT.phone}
-          </a>
-          <a
-            href={EVENT.emailHref}
-            className="label text-sm border border-cream/40 text-cream px-8 py-4 rounded-sm hover:bg-cream/10 transition-colors min-h-11 flex items-center justify-center gap-2"
-          >
-            Email Us
-          </a>
+    <section id="contact" className="scroll-mt-16 bg-gold text-navy">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 className="font-title text-5xl sm:text-6xl">Join us for Shabbos</h2>
+          <p className="mt-3 flex flex-col text-lg sm:flex-row sm:gap-6">
+            <a href={EVENT.phoneHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
+              {EVENT.phone}
+            </a>
+            <a href={EVENT.emailHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
+              {EVENT.email}
+            </a>
+          </p>
         </div>
+        <Link href="/book" className="btn-gold bg-navy text-cream hover:bg-sky-top">
+          Book now
+        </Link>
       </div>
     </section>
   );

@@ -1,80 +1,90 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatCents } from "@/lib/booking/pricing";
 import type { RoomTypeDetails } from "@/lib/data/priceTable";
+
+/** $799 rather than $799.00; cents still show when a price has them. */
+const price = (cents: number) => formatCents(cents).replace(/\.00$/, "");
+
+function Line({
+  name,
+  note,
+  amount,
+}: {
+  name: string;
+  note: string;
+  amount: string;
+}) {
+  return (
+    <div className="flex items-baseline justify-between gap-6 border-t border-white/30 py-4">
+      <dt>
+        <span className="font-display text-lg text-white">{name}</span>
+        <span className="block text-base text-white">{note}</span>
+      </dt>
+      <dd className="font-display whitespace-nowrap text-2xl text-white">{amount}</dd>
+    </div>
+  );
+}
 
 export default function RoomsPricing({
   roomTypes,
   adultMealCents,
   childMealCents,
+  cribCents,
+  cotCents,
 }: {
   roomTypes: RoomTypeDetails[];
   adultMealCents: number;
   childMealCents: number;
+  cribCents: number;
+  cotCents: number;
 }) {
   return (
-    <section id="rooms" className="mx-auto max-w-6xl px-4 sm:px-6 py-16">
-      <div className="text-center mb-10">
-        <p className="font-accent text-gold-dark text-lg">For the Weekend</p>
-        <h2 className="font-display text-3xl sm:text-4xl text-navy mt-1">
-          Rooms &amp; Pricing
-        </h2>
-        <div className="gold-rule w-24 mx-auto mt-4" />
-        <p className="label text-xs text-gold-dark mt-4">
-          All prices cover the entire weekend, not a single night
-        </p>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-        {roomTypes.map((rt) => (
-          <div
-            key={rt.roomTypeId}
-            className="border border-gold/40 rounded-sm p-6 bg-white/40"
-          >
-            <h3 className="font-display text-xl text-navy">{rt.name}</h3>
-            {rt.description && (
-              <p className="text-sm text-navy/70 mt-1">{rt.description}</p>
-            )}
-            <p className="font-display text-3xl text-gold-dark mt-4">
-              {formatCents(rt.roomPriceCents)}
-            </p>
-            <p className="label text-[11px] text-navy/60">per room, for the weekend</p>
+    <section id="rooms" className="scroll-mt-16 bg-[linear-gradient(to_bottom,#253E5F,#4a6285)]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="font-title text-5xl text-[#dcb878] sm:text-7xl">
+            Rooms &amp; Pricing
+          </h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-white">
+            Every price covers the entire weekend, not a single night.
+          </p>
+          <div className="relative mt-8 aspect-[9/8]">
+            <Image
+              src="/images/home/room.jpg"
+              alt="A guest room at the Bushkill Inn with two queen beds"
+              fill
+              sizes="(max-width: 1023px) 100vw, 540px"
+              className="object-cover"
+            />
           </div>
-        ))}
-
-        <div className="border border-gold/40 rounded-sm p-6 bg-white/40">
-          <h3 className="font-display text-xl text-navy">Food, per person</h3>
-          <p className="text-sm text-navy/70 mt-1">
-            Gourmet meals for the whole Shabbos, priced separately from the
-            room.
-          </p>
-          <ul className="mt-4 space-y-1 text-navy/90">
-            <li>
-              Adults (12+):{" "}
-              <span className="font-semibold">{formatCents(adultMealCents)}</span>
-            </li>
-            <li>
-              Children (2–11):{" "}
-              <span className="font-semibold">{formatCents(childMealCents)}</span>
-            </li>
-            <li>Under 2: Free</li>
-          </ul>
         </div>
 
-        <div className="border border-gold/40 rounded-sm p-6 bg-white/40 sm:col-span-2">
-          <h3 className="font-display text-xl text-navy">Cribs &amp; Cots</h3>
-          <p className="text-sm text-navy/70 mt-1">
-            $25 each, added to any room.
-          </p>
-        </div>
-      </div>
+        <div className="lg:pt-6">
+          {roomTypes.map((rt) => (
+            <div key={rt.roomTypeId} className="mb-9">
+              <h3 className="font-display text-2xl text-white">{rt.name}</h3>
+              <p className="font-title mt-2 text-7xl text-[#dcb878] sm:text-8xl">
+                {price(rt.roomPriceCents)}
+              </p>
+              <p className="mt-2 text-lg text-white">
+                per room, for up to {rt.maxGuests} guests
+              </p>
+            </div>
+          ))}
 
-      <div className="text-center mt-10">
-        <Link
-          href="/book"
-          className="label inline-flex items-center justify-center bg-gold text-navy font-semibold text-sm px-10 py-4 rounded-sm hover:bg-gold-soft transition-colors min-h-11"
-        >
-          Book Now
-        </Link>
+          <dl className="border-b border-white/30">
+            <Line name="Adult gourmet food" note="Ages 12 and up, per person" amount={price(adultMealCents)} />
+            <Line name="Child food" note="Ages 2–11, per child" amount={price(childMealCents)} />
+            <Line name="Under 2" note="No charge" amount="Free" />
+            <Line name="Crib" note="Added to any room" amount={price(cribCents)} />
+            <Line name="Cot" note="Added to any room" amount={price(cotCents)} />
+          </dl>
+
+          <Link href="/book" className="btn-gold mt-9 w-full">
+            Choose your room
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -1,26 +1,41 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Cormorant_Garamond, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { EVENT } from "@/lib/config";
 import SiteChrome from "@/components/SiteChrome";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+// Self-hosted (SIL Open Font License) so builds don't depend on Google Fonts.
+const italiana = localFont({
+  src: "./fonts/italiana-latin-400-normal.woff2",
+  variable: "--font-italiana",
+  weight: "400",
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  style: ["italic", "normal"],
-  weight: ["400", "500", "600"],
+const sourceSerif = localFont({
+  src: [
+    { path: "./fonts/source-serif-4-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/source-serif-4-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/source-serif-4-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/source-serif-4-latin-600-italic.woff2", weight: "600", style: "italic" },
+  ],
+  variable: "--font-source-serif",
 });
 
-const jost = Jost({
+const encodeSans = localFont({
+  src: [
+    { path: "./fonts/encode-sans-expanded-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/encode-sans-expanded-latin-600-normal.woff2", weight: "600" },
+  ],
+  variable: "--font-encode",
+});
+
+const jost = localFont({
+  src: [
+    { path: "./fonts/jost-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/jost-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/jost-latin-600-normal.woff2", weight: "600" },
+  ],
   variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${EVENT.name} — ${EVENT.dateRangeGregorian}`,
     description: `${EVENT.tagline}. ${EVENT.venueName}, ${EVENT.venueRegion}. Featuring ${EVENT.featuring}.`,
-    images: ["/images/flyer.jpg"],
+    images: [{ url: "/images/home/share.jpg", width: 1200, height: 630 }],
     type: "website",
   },
   twitter: {
@@ -47,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${cormorant.variable} ${jost.variable} h-full antialiased`}
+      className={`${italiana.variable} ${sourceSerif.variable} ${encodeSans.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-navy">
         <SiteChrome>{children}</SiteChrome>

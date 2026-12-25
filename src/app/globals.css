@@ -21,9 +21,10 @@
   --color-sky-mid: var(--color-sky-mid);
   --color-sky-bottom: var(--color-sky-bottom);
 
-  --font-display: var(--font-playfair);
-  --font-accent: var(--font-cormorant);
-  --font-label: var(--font-jost);
+  --font-display: var(--font-source-serif);
+  --font-title: var(--font-italiana);
+  --font-accent: var(--font-source-serif);
+  --font-label: var(--font-encode);
   --font-body: var(--font-jost);
 }
 
@@ -53,17 +54,19 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-source-serif), serif;
+  font-weight: 600;
 }
 
 .font-accent {
-  font-family: var(--font-cormorant), serif;
+  font-family: var(--font-source-serif), serif;
   font-style: italic;
 }
 
 .label {
-  font-family: var(--font-jost), sans-serif;
-  letter-spacing: 0.16em;
+  font-family: var(--font-encode), sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -90,4 +93,140 @@ body {
     var(--color-gold),
     transparent
   );
+}
+
+/* ---------- Home page: drawn from the event flyer ---------- */
+
+.font-title {
+  font-family: var(--font-italiana), serif;
+  font-weight: 400;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* Kept in a layer so Tailwind utilities can still override it. */
+@layer components {
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 2.25rem;
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-family: var(--font-encode), sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+  }
+  .btn-gold:hover {
+    background: #d6b06e;
+  }
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.sky {
+  background: linear-gradient(
+    to bottom,
+    var(--color-sky-top),
+    #41597c 40%,
+    var(--color-sky-mid) 75%,
+    var(--color-sky-bottom)
+  );
+}
+
+.hero-stage {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.hero-panel {
+  position: relative;
+  width: calc(100% - 3rem);
+  max-width: 620px;
+  margin: 0 auto;
+  padding-top: clamp(2.5rem, 7vw, 4.25rem);
+  color: var(--color-cream);
+  text-align: center;
+}
+/* The lettering is wider than the panel, as on the flyer. */
+.hero-title {
+  position: relative;
+  width: 113%;
+  margin-left: -6.5%;
+}
+.hero-in-the {
+  position: absolute;
+  left: 79.8%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.72rem, 3.3vw, 1.4rem);
+  line-height: 1.05;
+  color: #fff;
+}
+.hero-hotel {
+  position: relative;
+  aspect-ratio: 940 / 690;
+  margin-top: -5.5rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 46%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 46%);
+}
+.print {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid var(--color-cream);
+  background: var(--color-cream);
+}
+.hero-side {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 767px) {
+  .hero-hotel {
+    margin-top: -1.5rem;
+  }
+}
+@media (max-width: 1023px) {
+  .hero-sides {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 0.75rem;
+    max-width: 620px;
+    margin: -2.75rem auto 0;
+    padding: 0 0.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-side {
+    position: absolute;
+  }
+  .hero-side-food {
+    left: 1.5rem;
+    bottom: 5.5rem;
+    width: 27%;
+  }
+  .hero-side-music {
+    right: 1.5rem;
+    top: 25.5rem;
+    width: 31%;
+  }
+}
+
+/* The concert photo's own dark backdrop dissolves into the navy. */
+.music-photo {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+@media (min-width: 1024px) {
+  .music-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
 }

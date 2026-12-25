@@ -14,7 +14,7 @@ export const EVENT = {
   parsha: "Parshas Yisro",
   venueName: "Bushkill Inn",
   venueRegion: "Poconos",
-  venueAddress: "Bushkill Inn & Resort, Bushkill, PA",
+  venueAddress: "159 Pocmont Loop, Bushkill, PA 18324",
   venueMapUrl: "https://maps.google.com/?q=Bushkill+Inn+Bushkill+PA",
   featuring: "Eitan Katz",
   highlights: [

@@ -3,11 +3,11 @@ import { EVENT } from "@/lib/config";
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-gold/30">
+    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-gold/30">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between h-16">
         <Link
           href="/"
-          className="font-display text-lg sm:text-xl text-navy tracking-wide"
+          className="font-title flex min-h-11 items-center text-xl text-navy sm:text-2xl"
         >
           {EVENT.name}
         </Link>
@@ -27,7 +27,7 @@ export default function SiteHeader() {
         </nav>
         <Link
           href="/book"
-          className="label text-xs bg-gold text-navy font-semibold px-5 py-2.5 rounded-sm hover:bg-gold-soft transition-colors min-h-11 flex items-center"
+          className="label text-xs bg-gold text-navy font-semibold px-5 py-2.5 hover:bg-gold-soft transition-colors min-h-11 flex items-center"
         >
           Book Now
         </Link>

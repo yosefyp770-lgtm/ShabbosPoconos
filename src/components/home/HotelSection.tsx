@@ -3,35 +3,57 @@ import { EVENT } from "@/lib/config";
 
 export default function HotelSection() {
   return (
-    <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
-      <div className="relative rounded-sm overflow-hidden shadow-lg aspect-[4/3]">
-        <Image
-          src="/images/bushkill-inn.jpg"
-          alt={`${EVENT.venueName} exterior`}
-          fill
-          sizes="(max-width: 768px) 100vw, 480px"
-          className="object-cover"
-        />
-      </div>
-      <div>
-        <p className="font-accent text-xl text-gold-dark">At the</p>
-        <h2 className="font-display text-3xl sm:text-4xl text-navy mt-1">
-          {EVENT.venueName}
-        </h2>
-        <div className="gold-rule w-16 mt-4 mb-5" />
-        <p className="leading-relaxed text-navy/80">
-          Nestled in the {EVENT.venueRegion}, {EVENT.venueName} is home to
-          elegant ballrooms, an indoor pool, and a 24 hour tea room — the
-          perfect setting for an uplifting Shabbos together.
-        </p>
-        <a
-          href={EVENT.venueMapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="label text-xs text-gold-dark underline underline-offset-4 mt-2 inline-flex items-center min-h-11 py-2"
-        >
-          View on map
-        </a>
+    <section className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-5 lg:self-center lg:pr-8">
+          <p className="font-accent text-2xl text-gold-dark">at the</p>
+          <h2 className="font-title mt-1 text-6xl text-navy sm:text-8xl">
+            {EVENT.venueName}
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-navy/85">
+            Set on 160 wooded acres in the Pocono Mountains, with elegant
+            ballrooms, comfortable lounges, and an indoor pool.
+          </p>
+          <p className="mt-5 text-navy">{EVENT.venueAddress}</p>
+          <a
+            href={EVENT.venueMapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label mt-1 inline-flex min-h-11 items-center text-xs text-gold-dark underline underline-offset-4 hover:text-navy"
+          >
+            Open in Google Maps
+          </a>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-7">
+          <div className="relative col-span-2 aspect-[16/10]">
+            <Image
+              src="/images/home/hotel-sign.jpg"
+              alt="The Bushkill Inn's entrance sign, with the hotel behind it"
+              fill
+              sizes="(max-width: 1023px) 100vw, 660px"
+              className="object-cover object-[50%_60%]"
+            />
+          </div>
+          <div className="relative aspect-[4/5]">
+            <Image
+              src="/images/home/lobby.jpg"
+              alt="Calla lilies in the hotel lobby"
+              fill
+              sizes="(max-width: 1023px) 50vw, 320px"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[4/5]">
+            <Image
+              src="/images/home/lounge.jpg"
+              alt="Leather sofas in the hotel lounge"
+              fill
+              sizes="(max-width: 1023px) 50vw, 320px"
+              className="object-cover object-[62%_50%] saturate-[.8]"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

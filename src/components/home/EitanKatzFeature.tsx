@@ -3,27 +3,25 @@ import { EVENT } from "@/lib/config";
 
 export default function EitanKatzFeature() {
   return (
-    <section className="bg-gradient-to-b from-sky-top via-sky-mid to-sky-bottom text-cream">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
-        <div className="relative rounded-sm overflow-hidden shadow-lg aspect-square md:order-2">
-          <Image
-            src="/images/eitan-katz.jpg"
-            alt={`${EVENT.featuring} performing`}
-            fill
-            sizes="(max-width: 768px) 100vw, 480px"
-            className="object-cover"
-          />
-        </div>
-        <div className="md:order-1">
-          <p className="font-accent text-xl text-gold">with</p>
-          <h2 className="font-display text-3xl sm:text-4xl mt-1">
+    <section className="relative overflow-hidden bg-[#0b0f24] text-cream">
+      <div className="music-photo relative aspect-[3/2] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
+        <Image
+          src="/images/home/eitan-katz.jpg"
+          alt=""
+          fill
+          sizes="(max-width: 1023px) 100vw, 62vw"
+          className="object-cover object-[60%_30%]"
+        />
+      </div>
+      <div className="relative mx-auto flex max-w-6xl items-center px-5 pb-16 pt-2 sm:px-6 lg:min-h-[600px] lg:py-20">
+        <div className="lg:w-[44%]">
+          <p className="font-accent text-2xl text-cream">with</p>
+          <h2 className="font-title mt-1 text-6xl text-gold sm:text-8xl">
             {EVENT.featuring}
           </h2>
-          <div className="gold-rule w-16 mt-4 mb-5" />
-          <p className="leading-relaxed text-cream/90">
-            Join us for an inspiring Shabbos filled with uplifting music,
-            featuring {EVENT.featuring}, with a Motzei Shabbos musical to
-            close out the weekend.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/90">
+            A weekend filled with uplifting music, and a Motzei Shabbos musical
+            to carry it into the week.
           </p>
         </div>
       </div>

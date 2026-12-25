@@ -29,7 +29,7 @@ export default async function HomePage() {
       name: EVENT.venueName,
       address: EVENT.venueAddress,
     },
-    image: ["/images/flyer.jpg"],
+    image: ["/images/home/share.jpg"],
     performer: {
       "@type": "Person",
       name: EVENT.featuring,
@@ -61,6 +61,8 @@ export default async function HomePage() {
         roomTypes={settings.roomTypeDetails}
         adultMealCents={settings.priceTable.adultMealCents}
         childMealCents={settings.priceTable.childMealCents}
+        cribCents={settings.priceTable.cribCents}
+        cotCents={settings.priceTable.cotCents}
       />
       <HotelSection />
       <FAQ />

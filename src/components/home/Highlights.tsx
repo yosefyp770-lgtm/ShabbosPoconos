@@ -1,31 +1,32 @@
 import { EVENT } from "@/lib/config";
 import { HIGHLIGHT_ICONS } from "./icons";
 
+// Food has its own section, which leaves the flyer's six-part grid.
+const ITEMS = EVENT.highlights.filter((h) => h.icon !== "plate");
+
 export default function Highlights() {
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-4 sm:px-6 py-16">
-      <div className="text-center mb-10">
-        <p className="font-accent text-gold-dark text-lg">The Experience</p>
-        <h2 className="font-display text-3xl sm:text-4xl text-navy mt-1">
-          What Awaits You
-        </h2>
-        <div className="gold-rule w-24 mx-auto mt-4" />
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 border-t border-l border-gold/30">
-        {EVENT.highlights.map((h) => {
+    <section
+      id="experience"
+      aria-label="What's included in the weekend"
+      className="mx-auto max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20"
+    >
+      <ul className="grid grid-cols-2 gap-px border-y border-gold bg-gold/70 sm:grid-cols-3">
+        {ITEMS.map((h) => {
           const Icon = HIGHLIGHT_ICONS[h.icon];
           return (
-            <div
+            <li
               key={h.title}
-              className="border-b border-r border-gold/30 p-6 sm:p-8 flex flex-col items-center text-center gap-3"
+              className="flex flex-col items-center justify-center gap-3 bg-cream px-3 py-7 text-center sm:py-9"
             >
               {Icon && <Icon />}
-              <p className="label text-xs sm:text-sm text-navy">{h.title}</p>
-            </div>
+              <span className="label max-w-[13rem] text-balance text-[0.7rem] leading-relaxed text-gold-dark sm:text-sm">
+                {h.title}
+              </span>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }
