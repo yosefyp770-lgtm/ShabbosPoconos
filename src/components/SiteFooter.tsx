@@ -16,18 +16,24 @@ export default function SiteFooter() {
             {EVENT.venueName}, {EVENT.venueRegion}
           </p>
         </div>
-        <div className="label text-xs leading-7">
-          <a href={EVENT.phoneHref} className="block hover:text-gold">
+        <div className="label text-xs">
+          <a
+            href={EVENT.phoneHref}
+            className="flex items-center min-h-11 py-2 hover:text-gold"
+          >
             {EVENT.phone}
           </a>
-          <a href={EVENT.emailHref} className="block hover:text-gold">
+          <a
+            href={EVENT.emailHref}
+            className="flex items-center min-h-11 py-2 hover:text-gold"
+          >
             {EVENT.email}
           </a>
-          <div className="flex gap-4 mt-2">
-            <Link href="/terms" className="hover:text-gold">
+          <div className="flex gap-4">
+            <Link href="/terms" className="flex items-center min-h-11 py-2 hover:text-gold">
               Terms
             </Link>
-            <Link href="/privacy" className="hover:text-gold">
+            <Link href="/privacy" className="flex items-center min-h-11 py-2 hover:text-gold">
               Privacy
             </Link>
           </div>

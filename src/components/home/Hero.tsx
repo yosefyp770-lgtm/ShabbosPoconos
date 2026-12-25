@@ -23,7 +23,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="text-center mt-8 motion-fade">
+        <div className="text-center mt-8">
           <h1 className="sr-only">{EVENT.name}: {EVENT.tagline}</h1>
           <p className="font-display text-2xl sm:text-3xl text-navy">
             {EVENT.dateRangeGregorian}

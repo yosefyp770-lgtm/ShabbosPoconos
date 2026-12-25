@@ -28,7 +28,7 @@ export default function HotelSection() {
           href={EVENT.venueMapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="label text-xs text-gold-dark underline underline-offset-4 mt-4 inline-block"
+          className="label text-xs text-gold-dark underline underline-offset-4 mt-2 inline-flex items-center min-h-11 py-2"
         >
           View on map
         </a>
