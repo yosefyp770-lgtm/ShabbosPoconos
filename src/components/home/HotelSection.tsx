@@ -12,7 +12,7 @@ export default function HotelSection() {
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-navy/85">
             Set on 160 wooded acres in the Pocono Mountains, with elegant
-            ballrooms, comfortable lounges, and an indoor pool.
+            ballrooms, comfortable guest rooms, and an indoor pool.
           </p>
           <p className="mt-5 text-navy">{EVENT.venueAddress}</p>
           <a
@@ -46,11 +46,11 @@ export default function HotelSection() {
           </div>
           <div className="relative aspect-[4/5]">
             <Image
-              src="/images/home/lounge.jpg"
-              alt="Leather sofas in the hotel lounge"
+              src="/images/home/room.jpg"
+              alt="A guest room with two queen beds"
               fill
               sizes="(max-width: 1023px) 50vw, 320px"
-              className="object-cover object-[62%_50%] saturate-[.8]"
+              className="object-cover object-[60%_50%]"
             />
           </div>
         </div>

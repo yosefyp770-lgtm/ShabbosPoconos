@@ -208,10 +208,11 @@ export async function POST(req: Request) {
       age_category: GuestAgeCategory;
       age: number | null;
     }[] = [
-      ...details.adults.map((g) => ({
+      // Only the lead guest is named, so they are the first adult of the first room.
+      ...details.adults.map((g, n) => ({
         booking_room_id: (bookingRoom as { id: string }).id,
-        first_name: g.firstName || null,
-        last_name: g.lastName || null,
+        first_name: g.firstName || (i === 0 && n === 0 ? draft.lead.firstName : null),
+        last_name: g.lastName || (i === 0 && n === 0 ? draft.lead.lastName : null),
         age_category: "adult" as GuestAgeCategory,
         age: null,
       })),

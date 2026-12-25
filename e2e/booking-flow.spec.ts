@@ -43,12 +43,6 @@ test("a guest can book a room and pay with Stripe's test card", async ({ page })
   await page.getByLabel(/phone/i).first().fill("555-867-5309");
   await page.getByLabel(/address/i).first().fill("1 Test Way, Testville, NY");
 
-  const adultNameInputs = page.locator('input[name*="adult"][name*="firstName"]');
-  const adultCount = await adultNameInputs.count().catch(() => 0);
-  for (let i = 0; i < adultCount; i++) {
-    await adultNameInputs.nth(i).fill(`Adult${i + 1}`);
-  }
-
   await page.getByRole("button", { name: /continue|next/i }).first().click();
 
   // Step 3: Review & Pay.

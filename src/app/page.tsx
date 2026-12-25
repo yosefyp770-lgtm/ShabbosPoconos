@@ -4,12 +4,11 @@ import Hero from "@/components/home/Hero";
 import Highlights from "@/components/home/Highlights";
 import EitanKatzFeature from "@/components/home/EitanKatzFeature";
 import CulinaryFeature from "@/components/home/CulinaryFeature";
-import RoomsPricing from "@/components/home/RoomsPricing";
 import HotelSection from "@/components/home/HotelSection";
 import FAQ from "@/components/home/FAQ";
 import ContactSection from "@/components/home/ContactSection";
 
-// Prices and room types are admin-editable and must always be current.
+// Whether bookings are open is admin-editable and must always be current.
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
@@ -37,10 +36,6 @@ export default async function HomePage() {
     offers: {
       "@type": "Offer",
       url: "/book",
-      price: settings.priceTable.roomTypes[0]?.roomPriceCents
-        ? (settings.priceTable.roomTypes[0].roomPriceCents / 100).toFixed(2)
-        : undefined,
-      priceCurrency: "USD",
       availability: settings.bookingsOpen
         ? "https://schema.org/InStock"
         : "https://schema.org/SoldOut",
@@ -57,13 +52,6 @@ export default async function HomePage() {
       <Highlights />
       <EitanKatzFeature />
       <CulinaryFeature />
-      <RoomsPricing
-        roomTypes={settings.roomTypeDetails}
-        adultMealCents={settings.priceTable.adultMealCents}
-        childMealCents={settings.priceTable.childMealCents}
-        cribCents={settings.priceTable.cribCents}
-        cotCents={settings.priceTable.cotCents}
-      />
       <HotelSection />
       <FAQ />
       <ContactSection />

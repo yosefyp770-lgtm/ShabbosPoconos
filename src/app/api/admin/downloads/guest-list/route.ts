@@ -8,7 +8,7 @@ export async function GET() {
 
   const rows = await getGuestListRows();
   const buffer = await rowsToXlsx(
-    ["First Name", "Last Name", "Category", "Age", "Room Type", "Room #", "Reference"],
+    ["First Name", "Last Name", "Category", "Age", "Room Type", "Room #", "Reference", "Booked By"],
     rows,
     "Guest List"
   );

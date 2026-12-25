@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "Can we add a crib or cot?",
-    a: "Yes, for $25 each, up to 2 of each per room.",
+    a: "Yes, up to 2 of each per room. Add them when you choose your room.",
   },
   {
     q: "What is the cancellation policy?",

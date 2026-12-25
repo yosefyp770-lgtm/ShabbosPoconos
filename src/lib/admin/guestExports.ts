@@ -102,6 +102,7 @@ export async function getGuestListRows(): Promise<(string | number)[][]> {
         r.room_type_name_snapshot,
         r.rooms?.room_number ?? "TBD",
         b.reference,
+        `${b.lead_first_name} ${b.lead_last_name}`,
       ]);
     }
   }

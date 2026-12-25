@@ -105,7 +105,11 @@ export default function RoomsStep({
                   incrementBlocked={canIncrement(room, "under2")}
                   decrementBlocked={canDecrement(room, "under2")}
                 />
+              </div>
+
+              <div className="mt-2 flex flex-wrap gap-x-8 gap-y-1 border-t border-gold/30 pt-3">
                 <Stepper
+                  small
                   label="Crib"
                   sublabel={`${formatCents(settings.priceTable.cribCents)} each`}
                   value={room.cribs}
@@ -115,6 +119,7 @@ export default function RoomsStep({
                   decrementBlocked={room.cribs > 0 ? { ok: true } : { ok: false, reason: "Already at zero." }}
                 />
                 <Stepper
+                  small
                   label="Cot"
                   sublabel={`${formatCents(settings.priceTable.cotCents)} each`}
                   value={room.cots}

@@ -1,6 +1,6 @@
 export default function CulinaryFeature() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+    <section className="mx-auto max-w-6xl px-5 pb-2 pt-20 sm:px-6 sm:pb-6 sm:pt-28">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <p className="font-accent text-2xl text-gold-dark">Gourmet</p>

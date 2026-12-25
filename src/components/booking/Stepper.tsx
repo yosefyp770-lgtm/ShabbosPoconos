@@ -1,5 +1,7 @@
 "use client";
 
+type Allowed = { ok: true } | { ok: false; reason: string };
+
 export default function Stepper({
   label,
   sublabel,
@@ -8,51 +10,62 @@ export default function Stepper({
   onDecrement,
   incrementBlocked,
   decrementBlocked,
+  small = false,
 }: {
   label: string;
   sublabel?: string;
   value: number;
   onIncrement: () => void;
   onDecrement: () => void;
-  incrementBlocked?: { ok: true } | { ok: false; reason: string };
-  decrementBlocked?: { ok: true } | { ok: false; reason: string };
+  incrementBlocked?: Allowed;
+  decrementBlocked?: Allowed;
+  /** Compact version for extras. The tap area stays 44px. */
+  small?: boolean;
 }) {
   const canInc = incrementBlocked?.ok ?? true;
   const canDec = decrementBlocked?.ok ?? true;
 
+  const circle = small
+    ? "h-7 w-7 text-sm group-hover:bg-gold/10"
+    : "h-11 w-11 text-lg group-hover:bg-gold/10";
+
+  function button(kind: "Decrease" | "Increase", onClick: () => void, enabled: boolean) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={!enabled}
+        aria-label={`${kind} ${label}`}
+        className="group flex h-11 w-11 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-30"
+      >
+        <span
+          className={`flex items-center justify-center rounded-full border border-gold/50 text-navy ${circle}`}
+        >
+          {kind === "Decrease" ? "\u2212" : "+"}
+        </span>
+      </button>
+    );
+  }
+
   return (
-    <div className="py-3">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-navy font-medium">{label}</p>
-          {sublabel && <p className="text-xs text-navy/50">{sublabel}</p>}
+    <div className={small ? "" : "py-3"}>
+      <div className={`flex items-center justify-between ${small ? "gap-2" : "gap-4"}`}>
+        <div className={small ? "text-sm" : ""}>
+          <p className={small ? "text-navy" : "font-medium text-navy"}>{label}</p>
+          {sublabel && <p className="text-xs text-navy/70">{sublabel}</p>}
         </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onDecrement}
-            disabled={!canDec}
-            aria-label={`Decrease ${label}`}
-            className="w-11 h-11 rounded-full border border-gold/50 text-navy text-lg flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gold/10"
+        <div className={`flex items-center ${small ? "" : "gap-3"}`}>
+          {button("Decrease", onDecrement, canDec)}
+          <span
+            className={`text-center font-semibold tabular-nums text-navy ${small ? "w-4 text-sm" : "w-6"}`}
           >
-            &minus;
-          </button>
-          <span className="w-6 text-center tabular-nums font-semibold text-navy">
             {value}
           </span>
-          <button
-            type="button"
-            onClick={onIncrement}
-            disabled={!canInc}
-            aria-label={`Increase ${label}`}
-            className="w-11 h-11 rounded-full border border-gold/50 text-navy text-lg flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gold/10"
-          >
-            +
-          </button>
+          {button("Increase", onIncrement, canInc)}
         </div>
       </div>
       {!canInc && incrementBlocked && !incrementBlocked.ok && (
-        <p className="text-xs text-gold-dark mt-1">{incrementBlocked.reason}</p>
+        <p className="mt-1 text-xs text-gold-dark">{incrementBlocked.reason}</p>
       )}
     </div>
   );

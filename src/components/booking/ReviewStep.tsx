@@ -72,7 +72,6 @@ export default function ReviewStep({
       </section>
 
       {draft.rooms.map((room, i) => {
-        const details = draft.guestDetails[room.localId];
         const roomTotal = total.rooms.find((r) => r.localId === room.localId);
         return (
           <section
@@ -80,23 +79,16 @@ export default function ReviewStep({
             className="border border-gold/30 rounded-sm bg-white/50 p-5 sm:p-6 mb-6"
           >
             <h2 className="font-display text-lg text-navy mb-3">Room {i + 1}</h2>
-            <ul className="text-sm text-navy/80 space-y-1 mb-4">
-              {details?.adults.map((g, idx) => (
-                <li key={`a${idx}`}>
-                  {g.firstName || "Adult"} {g.lastName} &middot; Adult
-                </li>
-              ))}
-              {details?.children.map((g, idx) => (
-                <li key={`c${idx}`}>
-                  {g.firstName || "Child"} {g.lastName} &middot; Age {g.age ?? "?"}
-                </li>
-              ))}
-              {details?.under2.map((g, idx) => (
-                <li key={`u${idx}`}>
-                  {g.firstName || "Guest"} {g.lastName} &middot; Under 2
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm text-navy/80 mb-4">
+              {[
+                `${room.adults} ${room.adults === 1 ? "adult" : "adults"}`,
+                room.children > 0 &&
+                  `${room.children} ${room.children === 1 ? "child" : "children"}`,
+                room.under2 > 0 && `${room.under2} under 2`,
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </p>
             {roomTotal && (
               <div className="text-sm space-y-0.5">
                 {roomTotal.lineItems.map((li) => (
@@ -114,24 +106,11 @@ export default function ReviewStep({
         );
       })}
 
-      {(draft.notes.allergies ||
-        draft.notes.seatingRequests ||
-        draft.notes.accessibility ||
-        draft.notes.guestNotes) && (
+      {(draft.notes.seatingRequests || draft.notes.guestNotes) && (
         <section className="border border-gold/30 rounded-sm bg-white/50 p-5 sm:p-6 mb-6 text-sm text-navy/80 space-y-2">
-          {draft.notes.allergies && (
-            <p>
-              <strong>Allergies/dietary:</strong> {draft.notes.allergies}
-            </p>
-          )}
           {draft.notes.seatingRequests && (
             <p>
               <strong>Seating requests:</strong> {draft.notes.seatingRequests}
-            </p>
-          )}
-          {draft.notes.accessibility && (
-            <p>
-              <strong>Accessibility:</strong> {draft.notes.accessibility}
             </p>
           )}
           {draft.notes.guestNotes && (

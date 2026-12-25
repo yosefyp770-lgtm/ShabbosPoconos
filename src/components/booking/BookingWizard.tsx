@@ -9,7 +9,6 @@ import {
   EMPTY_LEAD,
   EMPTY_NOTES,
   LeadGuest,
-  RoomGuestDetails,
   loadDraft,
   repairDraft,
   saveDraft,
@@ -82,13 +81,6 @@ export default function BookingWizard({ settings }: { settings: SiteSettings }) 
     });
   }
 
-  function updateGuestDetails(roomLocalId: string, details: RoomGuestDetails) {
-    setDraft((d) => ({
-      ...d,
-      guestDetails: { ...d.guestDetails, [roomLocalId]: details },
-    }));
-  }
-
   function updateLead(lead: LeadGuest) {
     setDraft((d) => ({ ...d, lead }));
   }
@@ -131,10 +123,6 @@ export default function BookingWizard({ settings }: { settings: SiteSettings }) 
           )}
           {draft.step === 2 && (
             <DetailsStep
-              rooms={draft.rooms}
-              guestDetails={draft.guestDetails}
-              onRoomsChange={updateRooms}
-              onGuestDetailsChange={updateGuestDetails}
               lead={draft.lead}
               onLeadChange={updateLead}
               notes={draft.notes}
