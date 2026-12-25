@@ -1,0 +1,118 @@
+import { EVENT } from "@/lib/config";
+import { formatCents } from "@/lib/booking/pricing";
+import type { BookingWithDetails } from "@/lib/data/booking";
+
+function layout(title: string, bodyHtml: string): string {
+  return `<!DOCTYPE html>
+<html>
+  <body style="margin:0;padding:0;background:#F1EDE4;font-family:Georgia,'Times New Roman',serif;color:#0D0E3C;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1EDE4;padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #C69C56;border-radius:4px;overflow:hidden;">
+            <tr>
+              <td style="background:#0D0E3C;padding:24px;text-align:center;">
+                <div style="color:#C69C56;font-size:13px;letter-spacing:2px;text-transform:uppercase;">${EVENT.tagline}</div>
+                <div style="color:#F1EDE4;font-size:24px;margin-top:6px;">${EVENT.name}</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px 28px;">
+                <h1 style="font-size:20px;margin:0 0 16px;">${title}</h1>
+                ${bodyHtml}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 28px;background:#F1EDE4;text-align:center;font-size:12px;color:#755F2E;">
+                ${EVENT.venueName}, ${EVENT.venueRegion} &middot; ${EVENT.dateRangeGregorian}<br/>
+                ${EVENT.phone} &middot; ${EVENT.email}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
+function roomsSummaryHtml(booking: BookingWithDetails): string {
+  return booking.booking_rooms
+    .map((room, i) => {
+      const bits = [
+        `${room.adults} adult${room.adults === 1 ? "" : "s"}`,
+        room.children > 0 ? `${room.children} child${room.children === 1 ? "" : "ren"}` : null,
+        room.under2 > 0 ? `${room.under2} under 2` : null,
+        room.cribs > 0 ? `${room.cribs} crib${room.cribs === 1 ? "" : "s"}` : null,
+        room.cots > 0 ? `${room.cots} cot${room.cots === 1 ? "" : "s"}` : null,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      return `<p style="margin:0 0 8px;font-size:14px;"><strong>Room ${i + 1}: ${room.room_type_name_snapshot}</strong><br/>${bits}<br/>${formatCents(room.subtotal_cents)}</p>`;
+    })
+    .join("");
+}
+
+export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boolean): {
+  subject: string;
+  html: string;
+} {
+  const totalPaid = booking.payments.reduce((s, p) => s + p.amount_cents, 0);
+  const balance = Math.max(0, booking.total_cents - totalPaid);
+
+  const body = `
+    <p style="font-size:14px;">Dear ${booking.lead_first_name},</p>
+    <p style="font-size:14px;">Thank you for booking ${EVENT.name}! Here is your confirmation.</p>
+    <p style="font-size:14px;"><strong>Reference:</strong> ${booking.reference}</p>
+    ${roomsSummaryHtml(booking)}
+    <p style="font-size:14px;margin-top:16px;"><strong>Total:</strong> ${formatCents(booking.total_cents)}<br/>
+    <strong>Paid:</strong> ${formatCents(totalPaid)}
+    ${balance > 0 ? `<br/><strong>Balance Due:</strong> ${formatCents(balance)}` : ""}</p>
+    <p style="font-size:14px;">Questions? Reach us at ${EVENT.phone} or reply to this email.</p>
+    ${flagged ? `<p style="font-size:12px;color:#755F2E;">Our team is confirming your exact room number and will follow up shortly.</p>` : ""}
+  `;
+
+  return {
+    subject: `Your booking is confirmed — ${booking.reference}`,
+    html: layout("Booking Confirmed", body),
+  };
+}
+
+export function organizerNoticeEmail(booking: BookingWithDetails): {
+  subject: string;
+  html: string;
+} {
+  const body = `
+    <p style="font-size:14px;"><strong>New booking:</strong> ${booking.reference}</p>
+    <p style="font-size:14px;">${booking.lead_first_name} ${booking.lead_last_name}<br/>
+    ${booking.lead_email} &middot; ${booking.lead_phone}<br/>
+    ${booking.lead_address ?? ""}</p>
+    ${roomsSummaryHtml(booking)}
+    <p style="font-size:14px;"><strong>Total:</strong> ${formatCents(booking.total_cents)}</p>
+    ${
+      booking.allergies_notes
+        ? `<p style="font-size:14px;"><strong>Allergies/dietary:</strong> ${booking.allergies_notes}</p>`
+        : ""
+    }
+    ${
+      booking.seating_requests
+        ? `<p style="font-size:14px;"><strong>Seating requests:</strong> ${booking.seating_requests}</p>`
+        : ""
+    }
+    ${
+      booking.accessibility_notes
+        ? `<p style="font-size:14px;"><strong>Accessibility:</strong> ${booking.accessibility_notes}</p>`
+        : ""
+    }
+    ${
+      booking.guest_notes
+        ? `<p style="font-size:14px;"><strong>Notes:</strong> ${booking.guest_notes}</p>`
+        : ""
+    }
+  `;
+
+  return {
+    subject: `New booking: ${booking.reference} (${booking.lead_last_name})`,
+    html: layout("New Booking", body),
+  };
+}
