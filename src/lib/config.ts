@@ -89,9 +89,13 @@ export const BOOKINGS_OPEN =
 export const CLOSE_ON_SHABBOS =
   (process.env.NEXT_PUBLIC_CLOSE_ON_SHABBOS ?? "false") === "true";
 
-/** How long a room hold lasts while someone is checking out, in minutes. */
-export const HOLD_DURATION_MINUTES = Number(
-  process.env.NEXT_PUBLIC_HOLD_DURATION_MINUTES || 20
+/**
+ * How long someone has to finish paying, in minutes. Stripe rejects checkout
+ * sessions that expire in under 30 minutes, so 32 is the floor.
+ */
+export const HOLD_DURATION_MINUTES = Math.max(
+  32,
+  Number(process.env.NEXT_PUBLIC_HOLD_DURATION_MINUTES) || 32
 );
 
 /** Currency for Stripe (whole-cents amounts are always used internally). */

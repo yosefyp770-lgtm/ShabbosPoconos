@@ -85,7 +85,11 @@ export async function POST(req: Request) {
 
   const db = supabaseAdmin();
   const sessionToken = randomUUID();
-  const expiresAt = new Date(Date.now() + HOLD_DURATION_MINUTES * 60_000).toISOString();
+  // The hold outlives the Stripe session by 5 minutes, so a last-second
+  // payment can't land after its room has been released.
+  const expiresAt = new Date(
+    Date.now() + (HOLD_DURATION_MINUTES + 5) * 60_000
+  ).toISOString();
 
   // --- Step 1: hold one physical room per requested room, atomically. ---
   const heldRoomIds: string[] = [];
