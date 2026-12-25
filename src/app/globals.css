@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #f1ede4;
+  --color-gold: #c69c56;
+  --color-gold-soft: #b9996a;
+  --color-gold-dark: #755f2e;
+  --color-navy: #0d0e3c;
+  --color-sky-top: #253e5f;
+  --color-sky-mid: #5d7496;
+  --color-sky-bottom: #6f83a7;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-gold-dark: var(--color-gold-dark);
+  --color-navy: var(--color-navy);
+  --color-sky-top: var(--color-sky-top);
+  --color-sky-mid: var(--color-sky-mid);
+  --color-sky-bottom: var(--color-sky-bottom);
+
+  --font-display: var(--font-playfair);
+  --font-accent: var(--font-cormorant);
+  --font-label: var(--font-jost);
+  --font-body: var(--font-jost);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-fade {
+    animation: fade-up 0.6s ease-out both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-navy);
+  font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  background-image: url("/images/linen-texture.svg");
+  background-repeat: repeat;
+}
+
+.font-display {
+  font-family: var(--font-playfair), serif;
+}
+
+.font-accent {
+  font-family: var(--font-cormorant), serif;
+  font-style: italic;
+}
+
+.label {
+  font-family: var(--font-jost), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+}

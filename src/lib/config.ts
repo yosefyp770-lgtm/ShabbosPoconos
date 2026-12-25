@@ -1,0 +1,98 @@
+/**
+ * Event facts and feature flags.
+ *
+ * Event facts here are fixed truths from the flyer — never guessed.
+ * Prices, room types, and inventory live in the database (see supabase/migrations)
+ * so they can be edited from the admin panel without a code change.
+ */
+
+export const EVENT = {
+  name: "Shabbos in the Poconos",
+  tagline: "An Uplifting Shabbos Experience",
+  dateRangeGregorian: "Friday–Sunday, January 29–31, 2027",
+  dateRangeHebrew: "21–23 Shevat 5787",
+  parsha: "Parshas Yisro",
+  venueName: "Bushkill Inn",
+  venueRegion: "Poconos",
+  venueAddress: "Bushkill Inn & Resort, Bushkill, PA",
+  venueMapUrl: "https://maps.google.com/?q=Bushkill+Inn+Bushkill+PA",
+  featuring: "Eitan Katz",
+  highlights: [
+    { title: "Gourmet Culinary Experience", icon: "plate" },
+    { title: "Inspiring Lectures", icon: "book" },
+    { title: "Motzei Shabbos Musical", icon: "music" },
+    { title: "Elegant Ballrooms", icon: "chandelier" },
+    { title: "Indoor Pool", icon: "pool" },
+    { title: "24 Hour Tea Room", icon: "teacup" },
+    { title: "Babysitting & Day Camp", icon: "blocks" },
+  ],
+  email: "shabbospoconos@gmail.com",
+  phone: "201-298-3299",
+  phoneHref: "tel:+12012983299",
+  emailHref: "mailto:shabbospoconos@gmail.com",
+} as const;
+
+/** Ages are measured as of this date (see Section 3 of the brief). */
+export const AGE_REFERENCE_DATE = "2027-01-29";
+
+export const AGE_CATEGORIES = {
+  adult: { label: "Adults", range: "12+", minAge: 12, maxAge: null },
+  child: { label: "Children", range: "2–11", minAge: 2, maxAge: 11 },
+  under2: { label: "Under 2", range: "0–1", minAge: 0, maxAge: 1 },
+} as const;
+
+export type AgeCategory = keyof typeof AGE_CATEGORIES;
+
+/** Per-room guest limits (Section 3). Mirrored and enforced server-side. */
+export const ROOM_LIMITS = {
+  maxGuestsPerRoom: 8,
+  maxAdultsPerRoom: 6,
+  minAdultsPerRoom: 1,
+} as const;
+
+/** Default guests preselected when a room is added (Section 3). */
+export const DEFAULT_GUESTS = {
+  adults: 2,
+  children: 2,
+  under2: 0,
+} as const;
+
+/** Default add-on maximums per room (Section 3). Editable in admin later. */
+export const ADDON_LIMITS = {
+  maxCribsPerRoom: 2,
+  maxCotsPerRoom: 2,
+} as const;
+
+/** Payment mode: "full" charges the whole total now; "deposit" charges a deposit now with a balance link later. */
+export type PaymentMode = "full" | "deposit";
+export const PAYMENT_MODE: PaymentMode =
+  (process.env.NEXT_PUBLIC_PAYMENT_MODE as PaymentMode) || "full";
+
+/** Deposit amount in whole dollars per room, used only when PAYMENT_MODE === "deposit". */
+export const DEPOSIT_AMOUNT_USD = Number(
+  process.env.NEXT_PUBLIC_DEPOSIT_AMOUNT_USD || 200
+);
+
+/** Tax/fees: "none" | "percent" | "flat" — shown as its own line when not "none". */
+export type TaxMode = "none" | "percent" | "flat";
+export const TAX_AND_FEES: { mode: TaxMode; value: number; label: string } = {
+  mode: (process.env.NEXT_PUBLIC_TAX_MODE as TaxMode) || "none",
+  value: Number(process.env.NEXT_PUBLIC_TAX_VALUE || 0),
+  label: process.env.NEXT_PUBLIC_TAX_LABEL || "Taxes & Fees",
+};
+
+/** Master switch for accepting new bookings. When off, the site shows a waitlist form. */
+export const BOOKINGS_OPEN =
+  (process.env.NEXT_PUBLIC_BOOKINGS_OPEN ?? "true") === "true";
+
+/** When on, pauses new bookings/payments during Shabbos & Yom Tov (America/New_York). */
+export const CLOSE_ON_SHABBOS =
+  (process.env.NEXT_PUBLIC_CLOSE_ON_SHABBOS ?? "false") === "true";
+
+/** How long a room hold lasts while someone is checking out, in minutes. */
+export const HOLD_DURATION_MINUTES = Number(
+  process.env.NEXT_PUBLIC_HOLD_DURATION_MINUTES || 20
+);
+
+/** Currency for Stripe (whole-cents amounts are always used internally). */
+export const CURRENCY = "usd";
