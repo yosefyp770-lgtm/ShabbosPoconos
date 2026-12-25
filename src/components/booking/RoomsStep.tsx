@@ -1,0 +1,160 @@
+"use client";
+
+import { AGE_CATEGORIES } from "@/lib/config";
+import { canDecrement, canIncrement, canIncrementAddon } from "@/lib/booking/limits";
+import { createDefaultRoomSelection } from "@/lib/booking/defaults";
+import { formatCents } from "@/lib/booking/pricing";
+import type { ValidationIssue } from "@/lib/booking/types";
+import type { RoomSelection } from "@/lib/booking/types";
+import type { SiteSettings } from "@/lib/data/priceTable";
+import Stepper from "./Stepper";
+
+export default function RoomsStep({
+  settings,
+  rooms,
+  onChange,
+  validationIssues,
+  onNext,
+}: {
+  settings: SiteSettings;
+  rooms: RoomSelection[];
+  onChange: (rooms: RoomSelection[]) => void;
+  validationIssues: ValidationIssue[];
+  onNext: () => void;
+}) {
+  const roomType = settings.roomTypeDetails[0];
+
+  function updateRoom(localId: string, patch: Partial<RoomSelection>) {
+    onChange(rooms.map((r) => (r.localId === localId ? { ...r, ...patch } : r)));
+  }
+
+  function addRoom() {
+    onChange([...rooms, createDefaultRoomSelection(roomType?.roomTypeId)]);
+  }
+
+  function removeRoom(localId: string) {
+    onChange(rooms.filter((r) => r.localId !== localId));
+  }
+
+  const hasBlockingIssues = validationIssues.length > 0;
+
+  return (
+    <div>
+      <h1 className="font-display text-2xl sm:text-3xl text-navy mb-1">
+        Rooms &amp; Guests
+      </h1>
+      <p className="text-navy/60 text-sm mb-6">
+        Add the rooms your family needs. Each room starts with 2 adults and 2
+        children — adjust as you like.
+      </p>
+
+      <div className="space-y-6">
+        {rooms.map((room, index) => {
+          const roomIssues = validationIssues.filter((i) => i.roomLocalId === room.localId);
+          return (
+            <div
+              key={room.localId}
+              className="border border-gold/30 rounded-sm bg-white/50 p-5 sm:p-6"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="font-display text-lg text-navy">
+                  Room {index + 1}: {roomType?.name ?? "Double Queen Room"}
+                </h2>
+                {rooms.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeRoom(room.localId)}
+                    className="label text-[11px] text-gold-dark underline underline-offset-4"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+              <p className="text-sm text-navy/60 mb-2">
+                {formatCents(roomType?.roomPriceCents ?? 0)} for the weekend, plus
+                food per person
+              </p>
+
+              <div className="divide-y divide-gold/15">
+                <Stepper
+                  label={`${AGE_CATEGORIES.adult.label} (${AGE_CATEGORIES.adult.range})`}
+                  value={room.adults}
+                  onIncrement={() => updateRoom(room.localId, { adults: room.adults + 1 })}
+                  onDecrement={() => updateRoom(room.localId, { adults: room.adults - 1 })}
+                  incrementBlocked={canIncrement(room, "adults")}
+                  decrementBlocked={canDecrement(room, "adults")}
+                />
+                <Stepper
+                  label={`${AGE_CATEGORIES.child.label} (${AGE_CATEGORIES.child.range})`}
+                  value={room.children}
+                  onIncrement={() =>
+                    updateRoom(room.localId, { children: room.children + 1 })
+                  }
+                  onDecrement={() =>
+                    updateRoom(room.localId, { children: room.children - 1 })
+                  }
+                  incrementBlocked={canIncrement(room, "children")}
+                  decrementBlocked={canDecrement(room, "children")}
+                />
+                <Stepper
+                  label={`${AGE_CATEGORIES.under2.label} (${AGE_CATEGORIES.under2.range})`}
+                  sublabel="Free"
+                  value={room.under2}
+                  onIncrement={() => updateRoom(room.localId, { under2: room.under2 + 1 })}
+                  onDecrement={() => updateRoom(room.localId, { under2: room.under2 - 1 })}
+                  incrementBlocked={canIncrement(room, "under2")}
+                  decrementBlocked={canDecrement(room, "under2")}
+                />
+                <Stepper
+                  label="Crib"
+                  sublabel={`${formatCents(settings.priceTable.cribCents)} each`}
+                  value={room.cribs}
+                  onIncrement={() => updateRoom(room.localId, { cribs: room.cribs + 1 })}
+                  onDecrement={() => updateRoom(room.localId, { cribs: room.cribs - 1 })}
+                  incrementBlocked={canIncrementAddon(room, "cribs")}
+                  decrementBlocked={room.cribs > 0 ? { ok: true } : { ok: false, reason: "Already at zero." }}
+                />
+                <Stepper
+                  label="Cot"
+                  sublabel={`${formatCents(settings.priceTable.cotCents)} each`}
+                  value={room.cots}
+                  onIncrement={() => updateRoom(room.localId, { cots: room.cots + 1 })}
+                  onDecrement={() => updateRoom(room.localId, { cots: room.cots - 1 })}
+                  incrementBlocked={canIncrementAddon(room, "cots")}
+                  decrementBlocked={room.cots > 0 ? { ok: true } : { ok: false, reason: "Already at zero." }}
+                />
+              </div>
+
+              {roomIssues.length > 0 && (
+                <div className="mt-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
+                  {roomIssues.map((i) => (
+                    <p key={i.code}>{i.message}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        onClick={addRoom}
+        className="label text-xs mt-4 border border-gold text-gold-dark px-6 py-3 rounded-sm hover:bg-gold/10 min-h-11"
+      >
+        + Add Another Room
+      </button>
+
+      <div className="mt-8 flex justify-end">
+        <button
+          type="button"
+          onClick={onNext}
+          disabled={hasBlockingIssues}
+          className="label text-sm bg-gold text-navy font-semibold px-10 py-4 rounded-sm hover:bg-gold-soft transition-colors min-h-11 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+  );
+}

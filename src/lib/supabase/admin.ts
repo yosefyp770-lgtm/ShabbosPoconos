@@ -7,7 +7,11 @@ import { createClient } from "@supabase/supabase-js";
  * Every write to guest/booking/payment data goes through here, from an
  * API route or server action that does its own authorization checks.
  */
-let cached: ReturnType<typeof createClient> | null = null;
+// `any` here is deliberate: we hand-write row types (see ./types.ts) and
+// apply them per-query with `.returns<T>()`, rather than fighting
+// supabase-js's generated-Database generics for a schema we're not codegening.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let cached: ReturnType<typeof createClient<any, any, any>> | null = null;
 
 export function isSupabaseConfigured(): boolean {
   return Boolean(
@@ -22,7 +26,7 @@ export function supabaseAdmin() {
     );
   }
   if (!cached) {
-    cached = createClient(
+    cached = createClient<any, any, any>(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!,
       { auth: { persistSession: false } }

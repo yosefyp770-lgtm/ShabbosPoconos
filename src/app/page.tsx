@@ -9,6 +9,9 @@ import HotelSection from "@/components/home/HotelSection";
 import FAQ from "@/components/home/FAQ";
 import ContactSection from "@/components/home/ContactSection";
 
+// Prices and room types are admin-editable and must always be current.
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const settings = await getSiteSettings();
 

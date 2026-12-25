@@ -67,6 +67,21 @@ body {
   text-transform: uppercase;
 }
 
+.input {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 50%, transparent);
+  background: white;
+  border-radius: 2px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--color-navy);
+  min-height: 44px;
+}
+.input:focus {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 1px;
+}
+
 .gold-rule {
   height: 1px;
   background: linear-gradient(
