@@ -22,24 +22,32 @@ export async function sendBookingEmails(
   if (!booking) return;
 
   const resend = resendClient();
+  // Resend reports failures in its answer instead of throwing.
+  const failures: string[] = [];
 
   if (booking.lead_email) {
     const guestEmail = guestConfirmationEmail(booking, Boolean(opts.flagged));
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: fromAddress(),
       to: booking.lead_email,
       replyTo: EVENT.email,
       subject: guestEmail.subject,
       html: guestEmail.html,
     });
+    if (error) failures.push(`guest confirmation: ${error.message}`);
   }
 
   const organizerEmail = organizerNoticeEmail(booking);
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from: fromAddress(),
     to: EVENT.email,
     replyTo: booking.lead_email || EVENT.email,
     subject: organizerEmail.subject,
     html: organizerEmail.html,
   });
+  if (error) failures.push(`organizer notice: ${error.message}`);
+
+  if (failures.length > 0) {
+    throw new Error(`Emails for ${booking.reference} failed (${failures.join("; ")})`);
+  }
 }

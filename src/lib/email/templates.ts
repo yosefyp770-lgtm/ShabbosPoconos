@@ -3,6 +3,16 @@ import { formatCents } from "@/lib/booking/pricing";
 import { roomSummary } from "@/lib/booking/roomSummary";
 import type { BookingWithDetails } from "@/lib/data/booking";
 
+/** Guests type these values, so they must never be read as HTML. */
+export function escapeHtml(value: string | null | undefined): string {
+  return (value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function layout(title: string, bodyHtml: string): string {
   return `<!DOCTYPE html>
 <html>
@@ -41,7 +51,7 @@ function roomsSummaryHtml(booking: BookingWithDetails): string {
   return booking.booking_rooms
     .map((room, i) => {
       const bits = roomSummary(room);
-      return `<p style="margin:0 0 8px;font-size:14px;"><strong>Room ${i + 1}: ${room.room_type_name_snapshot}</strong><br/>${bits}<br/>${formatCents(room.subtotal_cents)}</p>`;
+      return `<p style="margin:0 0 8px;font-size:14px;"><strong>Room ${i + 1}: ${escapeHtml(room.room_type_name_snapshot)}</strong><br/>${bits}<br/>${formatCents(room.subtotal_cents)}</p>`;
     })
     .join("");
 }
@@ -54,7 +64,7 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
   const balance = Math.max(0, booking.total_cents - totalPaid);
 
   const body = `
-    <p style="font-size:14px;">Dear ${booking.lead_first_name},</p>
+    <p style="font-size:14px;">Dear ${escapeHtml(booking.lead_first_name)},</p>
     <p style="font-size:14px;">Thank you for booking ${EVENT.name}! Here is your confirmation.</p>
     <p style="font-size:14px;"><strong>Reference:</strong> ${booking.reference}</p>
     ${roomsSummaryHtml(booking)}
@@ -77,29 +87,29 @@ export function organizerNoticeEmail(booking: BookingWithDetails): {
 } {
   const body = `
     <p style="font-size:14px;"><strong>New booking:</strong> ${booking.reference}</p>
-    <p style="font-size:14px;">${booking.lead_first_name} ${booking.lead_last_name}<br/>
-    ${booking.lead_email} &middot; ${booking.lead_phone}<br/>
-    ${booking.lead_address ?? ""}</p>
+    <p style="font-size:14px;">${escapeHtml(booking.lead_first_name)} ${escapeHtml(booking.lead_last_name)}<br/>
+    ${escapeHtml(booking.lead_email)} &middot; ${escapeHtml(booking.lead_phone)}<br/>
+    ${escapeHtml(booking.lead_address)}</p>
     ${roomsSummaryHtml(booking)}
     <p style="font-size:14px;"><strong>Total:</strong> ${formatCents(booking.total_cents)}</p>
     ${
       booking.allergies_notes
-        ? `<p style="font-size:14px;"><strong>Allergies/dietary:</strong> ${booking.allergies_notes}</p>`
+        ? `<p style="font-size:14px;"><strong>Allergies/dietary:</strong> ${escapeHtml(booking.allergies_notes)}</p>`
         : ""
     }
     ${
       booking.seating_requests
-        ? `<p style="font-size:14px;"><strong>Seating requests:</strong> ${booking.seating_requests}</p>`
+        ? `<p style="font-size:14px;"><strong>Seating requests:</strong> ${escapeHtml(booking.seating_requests)}</p>`
         : ""
     }
     ${
       booking.accessibility_notes
-        ? `<p style="font-size:14px;"><strong>Accessibility:</strong> ${booking.accessibility_notes}</p>`
+        ? `<p style="font-size:14px;"><strong>Accessibility:</strong> ${escapeHtml(booking.accessibility_notes)}</p>`
         : ""
     }
     ${
       booking.guest_notes
-        ? `<p style="font-size:14px;"><strong>Notes:</strong> ${booking.guest_notes}</p>`
+        ? `<p style="font-size:14px;"><strong>Notes:</strong> ${escapeHtml(booking.guest_notes)}</p>`
         : ""
     }
   `;
