@@ -11,6 +11,7 @@ export default function Stepper({
   incrementBlocked,
   decrementBlocked,
   small = false,
+  hideReason = false,
 }: {
   label: string;
   sublabel?: string;
@@ -21,6 +22,8 @@ export default function Stepper({
   decrementBlocked?: Allowed;
   /** Compact version for extras. The tap area stays 44px. */
   small?: boolean;
+  /** Set when the page already explains the limit once for the whole room. */
+  hideReason?: boolean;
 }) {
   const canInc = incrementBlocked?.ok ?? true;
   const canDec = decrementBlocked?.ok ?? true;
@@ -64,7 +67,7 @@ export default function Stepper({
           {button("Increase", onIncrement, canInc)}
         </div>
       </div>
-      {!canInc && incrementBlocked && !incrementBlocked.ok && (
+      {!hideReason && !canInc && incrementBlocked && !incrementBlocked.ok && (
         <p className="mt-1 text-xs text-gold-dark">{incrementBlocked.reason}</p>
       )}
     </div>

@@ -45,7 +45,7 @@ export type AgeCategory = keyof typeof AGE_CATEGORIES;
 
 /** Per-room guest limits (Section 3). Mirrored and enforced server-side. */
 export const ROOM_LIMITS = {
-  maxGuestsPerRoom: 8,
+  maxGuestsPerRoom: 6,
   maxAdultsPerRoom: 6,
   minAdultsPerRoom: 1,
 } as const;
@@ -59,8 +59,8 @@ export const DEFAULT_GUESTS = {
 
 /** Default add-on maximums per room (Section 3). Editable in admin later. */
 export const ADDON_LIMITS = {
-  maxCribsPerRoom: 2,
-  maxCotsPerRoom: 2,
+  maxCribsPerRoom: 1,
+  maxCotsPerRoom: 1,
 } as const;
 
 /** Payment mode: "full" charges the whole total now; "deposit" charges a deposit now with a balance link later. */

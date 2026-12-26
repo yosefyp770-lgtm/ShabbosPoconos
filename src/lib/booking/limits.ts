@@ -1,5 +1,10 @@
 import { ROOM_LIMITS, ADDON_LIMITS } from "@/lib/config";
 import type { RoomSelection, ValidationIssue } from "./types";
+/** "One crib per room." / "Up to 2 cribs per room." */
+function addonLimitMessage(max: number, one: string): string {
+  return max === 1 ? `One ${one} per room.` : `Up to ${max} ${one}s per room.`;
+}
+
 
 export function totalGuests(room: RoomSelection): number {
   return room.adults + room.children + room.under2;
@@ -50,7 +55,7 @@ export function canIncrementAddon(
   if (room[addon] + 1 > max) {
     return {
       ok: false,
-      reason: `Up to ${max} ${addon === "cribs" ? "cribs" : "cots"} per room.`,
+      reason: addonLimitMessage(max, addon === "cribs" ? "crib" : "cot"),
     };
   }
   return { ok: true };
@@ -86,14 +91,14 @@ export function validateRoom(room: RoomSelection): ValidationIssue[] {
     issues.push({
       roomLocalId: room.localId,
       code: "max_cribs_per_room",
-      message: `Up to ${ADDON_LIMITS.maxCribsPerRoom} cribs per room.`,
+      message: addonLimitMessage(ADDON_LIMITS.maxCribsPerRoom, "crib"),
     });
   }
   if (room.cots > ADDON_LIMITS.maxCotsPerRoom) {
     issues.push({
       roomLocalId: room.localId,
       code: "max_cots_per_room",
-      message: `Up to ${ADDON_LIMITS.maxCotsPerRoom} cots per room.`,
+      message: addonLimitMessage(ADDON_LIMITS.maxCotsPerRoom, "cot"),
     });
   }
   return issues;

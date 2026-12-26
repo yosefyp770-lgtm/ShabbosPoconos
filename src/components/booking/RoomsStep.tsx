@@ -1,7 +1,12 @@
 "use client";
 
-import { AGE_CATEGORIES } from "@/lib/config";
-import { canDecrement, canIncrement, canIncrementAddon } from "@/lib/booking/limits";
+import { AGE_CATEGORIES, ROOM_LIMITS } from "@/lib/config";
+import {
+  canDecrement,
+  canIncrement,
+  canIncrementAddon,
+  totalGuests,
+} from "@/lib/booking/limits";
 import { createDefaultRoomSelection } from "@/lib/booking/defaults";
 import { formatCents } from "@/lib/booking/pricing";
 import type { ValidationIssue } from "@/lib/booking/types";
@@ -82,6 +87,7 @@ export default function RoomsStep({
                   onIncrement={() => updateRoom(room.localId, { adults: room.adults + 1 })}
                   onDecrement={() => updateRoom(room.localId, { adults: room.adults - 1 })}
                   incrementBlocked={canIncrement(room, "adults")}
+                  hideReason
                   decrementBlocked={canDecrement(room, "adults")}
                 />
                 <Stepper
@@ -94,6 +100,7 @@ export default function RoomsStep({
                     updateRoom(room.localId, { children: room.children - 1 })
                   }
                   incrementBlocked={canIncrement(room, "children")}
+                  hideReason
                   decrementBlocked={canDecrement(room, "children")}
                 />
                 <Stepper
@@ -103,15 +110,30 @@ export default function RoomsStep({
                   onIncrement={() => updateRoom(room.localId, { under2: room.under2 + 1 })}
                   onDecrement={() => updateRoom(room.localId, { under2: room.under2 - 1 })}
                   incrementBlocked={canIncrement(room, "under2")}
+                  hideReason
                   decrementBlocked={canDecrement(room, "under2")}
                 />
               </div>
+
+              {totalGuests(room) >= ROOM_LIMITS.maxGuestsPerRoom && (
+                <p role="status" className="pb-3 text-sm text-gold-dark">
+                  This room is full ({ROOM_LIMITS.maxGuestsPerRoom} guests).{" "}
+                  <button
+                    type="button"
+                    onClick={addRoom}
+                    className="min-h-11 font-medium underline underline-offset-4 hover:text-navy"
+                  >
+                    Add another room
+                  </button>{" "}
+                  for more people.
+                </p>
+              )}
 
               <div className="mt-2 flex flex-wrap gap-x-8 gap-y-1 border-t border-gold/30 pt-3">
                 <Stepper
                   small
                   label="Crib"
-                  sublabel={`${formatCents(settings.priceTable.cribCents)} each`}
+                  sublabel={formatCents(settings.priceTable.cribCents)}
                   value={room.cribs}
                   onIncrement={() => updateRoom(room.localId, { cribs: room.cribs + 1 })}
                   onDecrement={() => updateRoom(room.localId, { cribs: room.cribs - 1 })}
@@ -121,7 +143,7 @@ export default function RoomsStep({
                 <Stepper
                   small
                   label="Cot"
-                  sublabel={`${formatCents(settings.priceTable.cotCents)} each`}
+                  sublabel={formatCents(settings.priceTable.cotCents)}
                   value={room.cots}
                   onIncrement={() => updateRoom(room.localId, { cots: room.cots + 1 })}
                   onDecrement={() => updateRoom(room.localId, { cots: room.cots - 1 })}

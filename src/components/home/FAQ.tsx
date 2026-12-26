@@ -7,7 +7,7 @@ const FAQS = [
   },
   {
     q: "What ages count as adults, children, and under 2?",
-    a: "Adults are 12 and up, children are ages 2–11, and under 2 stays free. Ages are measured as of January 29, 2027.",
+    a: "Adults are 12 and up, children are ages 2–11, and under 2 stays free.",
   },
   {
     q: "Can we book more than one room?",
@@ -15,11 +15,11 @@ const FAQS = [
   },
   {
     q: "Is there a limit on how many people can stay in one room?",
-    a: "Yes — up to 8 guests per room in total, with no more than 6 adults among them, and at least 1 adult per room.",
+    a: "Yes, up to 6 people per room, including babies, with at least 1 adult in each room.",
   },
   {
     q: "Can we add a crib or cot?",
-    a: "Yes, up to 2 of each per room. Add them when you choose your room.",
+    a: "Yes, one crib and one cot per room. Add them when you choose your room.",
   },
   {
     q: "What is the cancellation policy?",
