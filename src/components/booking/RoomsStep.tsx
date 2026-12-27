@@ -14,6 +14,9 @@ import type { RoomSelection } from "@/lib/booking/types";
 import type { SiteSettings } from "@/lib/data/priceTable";
 import Stepper from "./Stepper";
 
+/** $250 rather than $250.00; cents still show when a price has them. */
+const shortPrice = (cents: number) => formatCents(cents).replace(/\.00$/, "");
+
 export default function RoomsStep({
   settings,
   rooms,
@@ -76,13 +79,14 @@ export default function RoomsStep({
                 )}
               </div>
               <p className="text-sm text-navy/60 mb-2">
-                {formatCents(roomType?.roomPriceCents ?? 0)} for the weekend, plus
+                {shortPrice(roomType?.roomPriceCents ?? 0)} for the weekend, plus
                 food per person
               </p>
 
               <div className="divide-y divide-gold/15">
                 <Stepper
                   label={`${AGE_CATEGORIES.adult.label} (${AGE_CATEGORIES.adult.range})`}
+                  sublabel={shortPrice(settings.priceTable.adultMealCents)}
                   value={room.adults}
                   onIncrement={() => updateRoom(room.localId, { adults: room.adults + 1 })}
                   onDecrement={() => updateRoom(room.localId, { adults: room.adults - 1 })}
@@ -92,6 +96,7 @@ export default function RoomsStep({
                 />
                 <Stepper
                   label={`${AGE_CATEGORIES.child.label} (${AGE_CATEGORIES.child.range})`}
+                  sublabel={shortPrice(settings.priceTable.childMealCents)}
                   value={room.children}
                   onIncrement={() =>
                     updateRoom(room.localId, { children: room.children + 1 })
@@ -133,7 +138,7 @@ export default function RoomsStep({
                 <Stepper
                   small
                   label="Crib"
-                  sublabel={formatCents(settings.priceTable.cribCents)}
+                  sublabel={shortPrice(settings.priceTable.cribCents)}
                   value={room.cribs}
                   onIncrement={() => updateRoom(room.localId, { cribs: room.cribs + 1 })}
                   onDecrement={() => updateRoom(room.localId, { cribs: room.cribs - 1 })}
@@ -143,7 +148,7 @@ export default function RoomsStep({
                 <Stepper
                   small
                   label="Cot"
-                  sublabel={formatCents(settings.priceTable.cotCents)}
+                  sublabel={shortPrice(settings.priceTable.cotCents)}
                   value={room.cots}
                   onIncrement={() => updateRoom(room.localId, { cots: room.cots + 1 })}
                   onDecrement={() => updateRoom(room.localId, { cots: room.cots - 1 })}
