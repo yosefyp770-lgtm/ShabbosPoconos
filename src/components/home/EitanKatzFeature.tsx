@@ -20,8 +20,8 @@ export default function EitanKatzFeature() {
             {EVENT.featuring}
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/90">
-            A weekend filled with inspiration, lectures, and a Motzei Shabbos
-            Musical Kumzitz.
+            A weekend filled with uplifting inspiration, lectures, and a Motzei
+            Shabbos Musical Kumzitz to carry it into the week.
           </p>
         </div>
       </div>
