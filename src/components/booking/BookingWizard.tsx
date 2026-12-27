@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SiteSettings } from "@/lib/data/priceTable";
 import type { RoomSelection } from "@/lib/booking/types";
 import {
@@ -17,12 +17,14 @@ import {
 import { createDefaultRoomSelection } from "@/lib/booking/defaults";
 import { calculateBookingTotal } from "@/lib/booking/pricing";
 import { validateBooking } from "@/lib/booking/limits";
+import { findLeadErrors } from "@/lib/booking/leadErrors";
 import WaitlistForm from "./WaitlistForm";
 import RoomsStep from "./RoomsStep";
 import DetailsStep from "./DetailsStep";
 import ReviewStep from "./ReviewStep";
 import TotalPanel from "./TotalPanel";
 import StepHeader from "./StepHeader";
+import { useStepHistory, type BookingStep } from "./useStepHistory";
 
 function initialDraft(defaultRoomTypeId: string): BookingDraft {
   const room = createDefaultRoomSelection(defaultRoomTypeId);
@@ -93,10 +95,26 @@ export default function BookingWizard({ settings }: { settings: SiteSettings }) 
     setDraft((d) => ({ ...d, agreedToTerms }));
   }
 
-  function goToStep(step: 1 | 2 | 3) {
-    setDraft((d) => ({ ...d, step }));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  const maxStep: BookingStep =
+    validationIssues.length > 0 ? 1 : Object.keys(findLeadErrors(draft.lead)).length > 0 ? 2 : 3;
+  const setStep = useCallback(
+    (step: BookingStep) => setDraft((d) => (d.step === step ? d : { ...d, step })),
+    []
+  );
+  const goToStep = useStepHistory({
+    enabled: hydrated && settings.bookingsOpen,
+    step: draft.step,
+    maxStep,
+    setStep,
+  });
+
+  // Start each step at the top, however the visitor got there.
+  const shownStep = useRef<BookingStep | null>(null);
+  useEffect(() => {
+    if (!hydrated) return;
+    if (shownStep.current !== null && shownStep.current !== draft.step) window.scrollTo(0, 0);
+    shownStep.current = draft.step;
+  }, [draft.step, hydrated]);
 
   if (!settings.bookingsOpen) {
     return <WaitlistForm />;
@@ -108,7 +126,7 @@ export default function BookingWizard({ settings }: { settings: SiteSettings }) 
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 pb-28 lg:pb-12">
-      <StepHeader step={draft.step} />
+      <StepHeader step={draft.step} onGoBack={goToStep} />
 
       <div className="grid lg:grid-cols-[1fr_360px] gap-10 mt-8">
         <div className="min-w-0">

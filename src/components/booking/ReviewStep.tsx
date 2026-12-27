@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { BookingDraft } from "@/lib/booking/draft";
 import type { SiteSettings } from "@/lib/data/priceTable";
 import type { BookingTotal } from "@/lib/booking/types";
@@ -21,6 +21,15 @@ export default function ReviewStep({
 }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Swiping back from the payment page can restore this one mid-"submitting".
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setSubmitting(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   const amountDueNowCents =
     settings.paymentMode === "deposit"

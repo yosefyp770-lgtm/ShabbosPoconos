@@ -2,26 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { BookingNotes, LeadGuest } from "@/lib/booking/draft";
+import { findLeadErrors, type LeadErrors } from "@/lib/booking/leadErrors";
 import AddressInput from "./AddressInput";
-
-type Errors = Partial<Record<keyof LeadGuest, string>>;
 
 /** Top to bottom as shown on the page, so the first error is the highest one. */
 const FIELD_ORDER: (keyof LeadGuest)[] = ["firstName", "lastName", "email", "phone", "address"];
-
-function findErrors(lead: LeadGuest): Errors {
-  const errors: Errors = {};
-  if (!lead.firstName.trim()) errors.firstName = "Please enter your first name.";
-  if (!lead.lastName.trim()) errors.lastName = "Please enter your last name.";
-  if (!lead.email.trim()) errors.email = "Please enter your email address.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email.trim()))
-    errors.email = "This email address doesn't look right. Please check it.";
-  if (!lead.phone.trim()) errors.phone = "Please enter your mobile phone number.";
-  else if (lead.phone.replace(/\D/g, "").length < 7)
-    errors.phone = "This phone number looks too short. Please check it.";
-  if (!lead.address.trim()) errors.address = "Please enter your home address.";
-  return errors;
-}
 
 export default function DetailsStep({
   lead,
@@ -38,7 +23,7 @@ export default function DetailsStep({
   onBack: () => void;
   onNext: () => void;
 }) {
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<LeadErrors>({});
   const latestLead = useRef(lead);
   useEffect(() => {
     latestLead.current = lead;
@@ -52,7 +37,7 @@ export default function DetailsStep({
   }
 
   function handleContinue() {
-    const found = findErrors(lead);
+    const found = findLeadErrors(lead);
     setErrors(found);
     const first = FIELD_ORDER.find((f) => found[f]);
     if (!first) {
