@@ -223,13 +223,13 @@ summary:focus-visible {
   }
 }
 
-/* The concert photo's own dark backdrop dissolves into the navy. */
-.music-photo {
+/* A photo with a dark backdrop dissolves into the section's own dark colour. */
+.fade-photo {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
   mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 @media (min-width: 1024px) {
-  .music-photo {
+  .fade-photo {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
     mask-image: linear-gradient(to right, transparent, #000 34%);
   }

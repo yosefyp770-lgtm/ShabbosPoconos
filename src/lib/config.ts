@@ -34,6 +34,11 @@ export const EVENT = {
   emailHref: "mailto:shabbospoconos@gmail.com",
 } as const;
 
+export const CATERER = {
+  name: "Boosur Meat & Deli",
+  certifier: "Beis Din Minchas Chinuch of Tartikov",
+} as const;
+
 /** The admin 50% refund button stops working after this day (New York time). */
 export const LAST_REFUND_DAY = "2027-01-21";
 

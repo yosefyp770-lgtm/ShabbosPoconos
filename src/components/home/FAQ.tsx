@@ -1,10 +1,18 @@
 import Link from "next/link";
-import { CANCELLATION_POLICY } from "@/lib/config";
+import { CANCELLATION_POLICY, CATERER } from "@/lib/config";
 
 const FAQS = [
   {
     q: "Does the room price include food?",
     a: "No — food is priced separately, per person, so you can choose exactly what your family needs.",
+  },
+  {
+    q: "Who is the caterer?",
+    a: `The food is catered by ${CATERER.name}.`,
+  },
+  {
+    q: "What is the kosher certification?",
+    a: `${CATERER.name} is certified kosher by ${CATERER.certifier}.`,
   },
   {
     q: "What ages count as adults, children, and under 2?",

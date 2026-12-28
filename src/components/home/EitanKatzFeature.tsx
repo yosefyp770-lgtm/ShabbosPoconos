@@ -4,7 +4,7 @@ import { EVENT } from "@/lib/config";
 export default function EitanKatzFeature() {
   return (
     <section className="relative mt-12 overflow-hidden bg-[#0b0f24] sm:mt-20 text-cream">
-      <div className="music-photo relative aspect-[3/2] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
+      <div className="fade-photo relative aspect-[3/2] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
         <Image
           src="/images/home/eitan-katz.jpg"
           alt=""
