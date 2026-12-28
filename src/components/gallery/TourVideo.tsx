@@ -19,7 +19,7 @@ export default function TourVideo() {
         onPlay={() => setStarted(true)}
         className="size-full"
       >
-        <source src="/video/bushkill-inn-tour.mp4" type="video/mp4" />
+        <source src="/video/bushkill-inn-video-tour.mp4" type="video/mp4" />
       </video>
       {!started && (
         // The whole picture starts the video, not only the round button.

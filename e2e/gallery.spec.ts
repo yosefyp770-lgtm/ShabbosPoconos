@@ -32,7 +32,7 @@ test("the tour video starts from the play button", async ({ page, request }) => 
   await page.getByRole("button", { name: "Play the video tour" }).click();
   await expect(page.locator("video")).toHaveJSProperty("paused", false);
   await expect(page.locator("video")).toHaveAttribute("controls");
-  const res = await request.get("/video/bushkill-inn-tour.mp4", {
+  const res = await request.get("/video/bushkill-inn-video-tour.mp4", {
     headers: { Range: "bytes=0-99" },
   });
   expect(res.status()).toBe(206);
