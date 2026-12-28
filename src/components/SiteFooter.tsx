@@ -30,6 +30,9 @@ export default function SiteFooter() {
             {EVENT.email}
           </a>
           <div className="flex gap-4">
+            <Link href="/gallery" className="flex items-center min-h-11 py-2 hover:text-gold">
+              Gallery
+            </Link>
             <Link href="/terms" className="flex items-center min-h-11 py-2 hover:text-gold">
               Terms
             </Link>

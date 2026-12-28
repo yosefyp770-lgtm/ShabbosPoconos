@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 // These pages all render from seed/fallback data when Supabase isn't
 // configured, so — unlike booking-flow.spec.ts — this file needs no live
 // credentials and always runs.
-const PAGES = ["/", "/book", "/terms", "/privacy"];
+const PAGES = ["/", "/gallery", "/book", "/terms", "/privacy"];
 
 for (const path of PAGES) {
   test(`${path} has no automatic WCAG AA violations`, async ({ page }) => {

@@ -15,6 +15,9 @@ export default function SiteHeader() {
           <Link href="/#experience" className="hover:text-navy transition-colors">
             Experience
           </Link>
+          <Link href="/gallery" className="hover:text-navy transition-colors">
+            Gallery
+          </Link>
           <Link href="/#faq" className="hover:text-navy transition-colors">
             FAQ
           </Link>

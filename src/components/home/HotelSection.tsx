@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EVENT } from "@/lib/config";
 
 export default function HotelSection() {
@@ -23,6 +24,11 @@ export default function HotelSection() {
           >
             Open in Google Maps
           </a>
+          <div className="mt-6">
+            <Link href="/gallery" className="btn-gold">
+              See the gallery
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-7">

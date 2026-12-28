@@ -230,3 +230,8 @@ summary:focus-visible {
     mask-image: linear-gradient(to right, transparent, #000 34%);
   }
 }
+
+/* The page behind an enlarged photo stays still. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
