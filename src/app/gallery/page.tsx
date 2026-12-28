@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EVENT } from "@/lib/config";
 import PhotoGallery from "@/components/gallery/PhotoGallery";
+import TourVideo from "@/components/gallery/TourVideo";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -16,16 +17,7 @@ export default function GalleryPage() {
         <p className="font-accent mt-3 text-xl sm:text-2xl">
           A look around the {EVENT.venueName}
         </p>
-        <video
-          controls
-          playsInline
-          preload="none"
-          poster="/images/gallery/tour-cover.jpg"
-          aria-label={`Video tour of the ${EVENT.venueName}`}
-          className="mx-auto mt-8 aspect-video w-full max-w-5xl bg-navy sm:mt-12"
-        >
-          <source src="/video/bushkill-inn-tour.mp4" type="video/mp4" />
-        </video>
+        <TourVideo />
       </section>
 
       <div className="mx-auto max-w-6xl px-3 pb-20 sm:px-6 sm:pb-28">

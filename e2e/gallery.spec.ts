@@ -27,9 +27,11 @@ test("going back closes the photo and stays on the gallery", async ({ page }) =>
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("the tour video loads", async ({ page, request }) => {
+test("the tour video starts from the play button", async ({ page, request }) => {
   await page.goto("/gallery");
-  await expect(page.locator("video")).toBeVisible();
+  await page.getByRole("button", { name: "Play the video tour" }).click();
+  await expect(page.locator("video")).toHaveJSProperty("paused", false);
+  await expect(page.locator("video")).toHaveAttribute("controls");
   const res = await request.get("/video/bushkill-inn-tour.mp4", {
     headers: { Range: "bytes=0-99" },
   });
