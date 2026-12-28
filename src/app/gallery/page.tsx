@@ -34,6 +34,10 @@ export default function GalleryPage() {
           <Link href="/book" className="btn-gold">
             Book Now
           </Link>
+          <p className="mx-auto mt-8 max-w-md text-balance text-sm text-navy/75">
+            Please note: not all activities and rooms shown here will be
+            available.
+          </p>
         </div>
       </div>
     </>
