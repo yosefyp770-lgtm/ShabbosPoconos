@@ -21,7 +21,7 @@ export default function EitanKatzFeature() {
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/90">
             A weekend filled with uplifting inspiration, lectures, and a Motzei
-            Shabbos Musical Kumzitz to carry it into the week.
+            Shabbos Musical Kumzitz.
           </p>
         </div>
       </div>

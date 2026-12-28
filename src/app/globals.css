@@ -192,8 +192,12 @@ summary:focus-visible {
   .hero-hotel {
     margin-top: -1.5rem;
   }
+  /* Phones show the hotel panel on its own. */
+  .hero-sides {
+    display: none;
+  }
 }
-@media (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .hero-sides {
     display: grid;
     grid-template-columns: 5fr 6fr;
@@ -212,7 +216,7 @@ summary:focus-visible {
     bottom: 5.5rem;
     width: 27%;
   }
-  .hero-side-music {
+  .hero-side-ballroom {
     right: 1.5rem;
     top: 25.5rem;
     width: 31%;

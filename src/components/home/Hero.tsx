@@ -73,21 +73,20 @@ export default function Hero() {
             </figcaption>
           </figure>
 
-          <figure className="hero-side hero-side-music pt-8 lg:pt-0">
+          <figure className="hero-side hero-side-ballroom pt-8 lg:pt-0">
             <div className="print aspect-square lg:aspect-[3/2]">
               <Image
-                src="/images/home/eitan-katz.jpg"
-                alt={`${EVENT.featuring} singing and playing guitar on stage`}
+                src="/images/gallery/ballroom.jpg"
+                alt="A ballroom at the Bushkill Inn with a lit wooden ceiling and rows of tables"
                 fill
-                priority
                 sizes="(max-width: 1023px) 55vw, 390px"
-                className="object-cover object-[62%_50%]"
+                className="object-cover object-[50%_45%]"
               />
             </div>
             <figcaption className="mt-3 text-right text-navy">
-              <span className="font-accent block text-lg font-semibold sm:text-xl">with</span>
+              <span className="font-accent block text-lg font-semibold sm:text-xl">Elegant</span>
               <span className="label block text-[0.7rem] leading-relaxed sm:text-sm">
-                {EVENT.featuring}
+                Ballrooms
               </span>
             </figcaption>
           </figure>
