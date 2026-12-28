@@ -4,7 +4,7 @@ import { createDefaultRoomSelection } from "./defaults";
 
 function draftWith(roomTypeId: string): BookingDraft {
   return {
-    rooms: [{ ...createDefaultRoomSelection(roomTypeId), adults: 3 }],
+    rooms: [{ ...createDefaultRoomSelection(roomTypeId), adults: 1 }],
     guestDetails: {},
     lead: EMPTY_LEAD,
     notes: EMPTY_NOTES,
@@ -21,8 +21,16 @@ describe("repairDraft", () => {
 
   it("moves a room of an unknown type to the default type and keeps its guests", () => {
     const fixed = repairDraft(draftWith("double-queen"), ["new-id"]);
-    expect(fixed?.rooms[0]).toMatchObject({ roomTypeId: "new-id", adults: 3 });
+    expect(fixed?.rooms[0]).toMatchObject({ roomTypeId: "new-id", adults: 1 });
     expect(fixed?.step).toBe(1);
+  });
+
+  it("returns to step 1 when a saved room is over today's limits", () => {
+    const draft = draftWith("a");
+    draft.rooms[0].children = 4;
+    const fixed = repairDraft(draft, ["a"]);
+    expect(fixed?.step).toBe(1);
+    expect(fixed?.rooms[0].children).toBe(4);
   });
 
   it("discards an empty or unusable draft", () => {

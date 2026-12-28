@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EVENT } from "@/lib/config";
 import { getBookingByReference } from "@/lib/data/booking";
 import { formatCents } from "@/lib/booking/pricing";
+import { roomSummary } from "@/lib/booking/roomSummary";
 
 export const dynamic = "force-dynamic";
 
@@ -60,13 +61,7 @@ export default async function ConfirmationPage({
           <h2 className="font-display text-lg text-navy mb-2">
             Room {i + 1}: {room.room_type_name_snapshot}
           </h2>
-          <p className="text-sm text-navy/70">
-            {room.adults} adult{room.adults === 1 ? "" : "s"}
-            {room.children > 0 ? `, ${room.children} child${room.children === 1 ? "" : "ren"}` : ""}
-            {room.under2 > 0 ? `, ${room.under2} under 2` : ""}
-            {room.cribs > 0 ? `, ${room.cribs} crib${room.cribs === 1 ? "" : "s"}` : ""}
-            {room.cots > 0 ? `, ${room.cots} cot${room.cots === 1 ? "" : "s"}` : ""}
-          </p>
+          <p className="text-sm text-navy/70">{roomSummary(room)}</p>
           <p className="text-sm text-navy/70 mt-1">{formatCents(room.subtotal_cents)}</p>
         </div>
       ))}

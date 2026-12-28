@@ -43,9 +43,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           roomPriceCents: 79_900,
           description:
             "Two queen beds, comfortably sleeping a family for the whole weekend.",
-          maxGuests: 6,
-          maxAdults: 6,
-          minAdults: 1,
+          maxGuests: 4,
+          maxAdults: 4,
+          minAdults: 0,
           maxCribs: 1,
           maxCots: 1,
           photos: [],

@@ -21,6 +21,7 @@ export interface BookingSpreadsheetRow {
   childAges: string;
   cribs: number;
   cots: number;
+  connecting: string;
   allergies: string;
   seatingRequests: string;
   accessibility: string;
@@ -66,6 +67,7 @@ export async function getBookingsSpreadsheetRows(): Promise<BookingSpreadsheetRo
   const { data: bookingRooms } = await db
     .from("booking_rooms")
     .select("*, guests(*), rooms(room_number)")
+    .order("created_at")
     .returns<
       {
         id: string;
@@ -76,6 +78,7 @@ export async function getBookingsSpreadsheetRows(): Promise<BookingSpreadsheetRo
         under2: number;
         cribs: number;
         cots: number;
+        connecting: boolean;
         guests: { first_name: string | null; last_name: string | null; age_category: string; age: number | null }[];
         rooms: { room_number: string | null } | null;
       }[]
@@ -134,6 +137,7 @@ export async function getBookingsSpreadsheetRows(): Promise<BookingSpreadsheetRo
         childAges,
         cribs: br.cribs,
         cots: br.cots,
+        connecting: br.connecting ? "Yes" : "",
         allergies: booking.allergies_notes ?? "",
         seatingRequests: booking.seating_requests ?? "",
         accessibility: booking.accessibility_notes ?? "",

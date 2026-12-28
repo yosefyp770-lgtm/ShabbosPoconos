@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getBookingById } from "@/lib/data/booking";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { formatCents } from "@/lib/booking/pricing";
+import { roomSummary } from "@/lib/booking/roomSummary";
 import type { RoomRow } from "@/lib/supabase/types";
 import {
   assignRoomNumber,
@@ -85,10 +86,15 @@ export default async function AdminBookingDetailPage({
               Room {i + 1}: {room.room_type_name_snapshot}
             </h3>
             <p className="text-sm text-navy/70 mb-3">
-              {room.adults} adults, {room.children} children, {room.under2} under 2
-              {room.cribs > 0 ? `, ${room.cribs} cribs` : ""}
-              {room.cots > 0 ? `, ${room.cots} cots` : ""} &middot; {formatCents(room.subtotal_cents)}
+              {roomSummary({ ...room, connecting: false })} &middot;{" "}
+              {formatCents(room.subtotal_cents)}
             </p>
+            {room.connecting && (
+              <p className="mb-3 text-sm font-semibold text-gold-dark">
+                Asked to connect with Room{" "}
+                {booking.booking_rooms.findIndex((r) => r.connecting && r.id !== room.id) + 1}
+              </p>
+            )}
             <ul className="text-sm text-navy/70 mb-3 list-disc list-inside">
               {room.guests.map((g, gi) => (
                 <li key={gi}>

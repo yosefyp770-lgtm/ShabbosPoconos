@@ -67,8 +67,8 @@ export default async function AdminRoomsPage() {
               <div>
                 <p className="font-medium text-navy">{rt.name}</p>
                 <p className="text-xs text-navy/60">
-                  {formatCents(rt.room_price_cents)} &middot; max {rt.max_guests} guests,{" "}
-                  {rt.max_adults} adults
+                  {formatCents(rt.room_price_cents)} &middot; max {rt.max_guests} people
+                  (babies under 2 not counted)
                 </p>
               </div>
               <div className="flex items-center gap-3">

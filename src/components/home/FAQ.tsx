@@ -11,11 +11,11 @@ const FAQS = [
   },
   {
     q: "Can we book more than one room?",
-    a: "Yes. You can add as many rooms as you need, and each room has its own guests and add-ons.",
+    a: "Yes. You can add as many rooms as you need, and each room has its own guests and add-ons. When you book two or more, you can ask for two connecting rooms.",
   },
   {
     q: "Is there a limit on how many people can stay in one room?",
-    a: "Yes, up to 6 people per room, including babies, with at least 1 adult in each room.",
+    a: "Yes, up to 4 people per room, in any mix of adults and children. Babies under 2 don't count toward the limit.",
   },
   {
     q: "Can we add a crib or cot?",

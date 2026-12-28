@@ -3,9 +3,10 @@ import {
   canDecrement,
   canIncrement,
   canIncrementAddon,
-  totalGuests,
+  validateBooking,
   validateRoom,
 } from "./limits";
+import { connectingPair, setConnectingPair, withoutRoom } from "./connecting";
 import { createDefaultRoomSelection } from "./defaults";
 import type { RoomSelection } from "./types";
 
@@ -13,78 +14,73 @@ function room(overrides: Partial<RoomSelection>): RoomSelection {
   return { ...createDefaultRoomSelection(), ...overrides };
 }
 
-describe("guest limits (Section 3)", () => {
-  it("allows 6 adults", () => {
-    const r = room({ adults: 6, children: 0, under2: 0 });
+describe("guest limits: 4 per room, any mix, under-2s not counted", () => {
+  it.each([
+    [4, 0],
+    [3, 1],
+    [2, 2],
+    [1, 3],
+    [0, 4],
+    [0, 1],
+  ])("allows %i adults + %i children", (adults, children) => {
+    expect(validateRoom(room({ adults, children }))).toEqual([]);
+  });
+
+  it.each([
+    [5, 0],
+    [2, 3],
+    [0, 5],
+  ])("rejects %i adults + %i children", (adults, children) => {
+    const codes = validateRoom(room({ adults, children })).map((i) => i.code);
+    expect(codes).toEqual(["max_guests_per_room"]);
+  });
+
+  it("doesn't limit under-2s, even in a full room", () => {
+    const r = room({ adults: 2, children: 2, under2: 5 });
     expect(validateRoom(r)).toEqual([]);
+    expect(canIncrement(r, "under2").ok).toBe(true);
   });
 
-  it("allows 2 adults + 4 children (6 total)", () => {
-    const r = room({ adults: 2, children: 4, under2: 0 });
-    expect(validateRoom(r)).toEqual([]);
-  });
-
-  it("rejects 7 adults", () => {
-    const r = room({ adults: 7, children: 0 });
-    const issues = validateRoom(r);
-    expect(issues.some((i) => i.code === "max_adults_per_room")).toBe(true);
-  });
-
-  it("rejects 2 adults + 5 children (7 total)", () => {
-    const r = room({ adults: 2, children: 5 });
-    const issues = validateRoom(r);
-    expect(issues.some((i) => i.code === "max_guests_per_room")).toBe(true);
-  });
-
-  it("requires at least 1 adult", () => {
-    const r = room({ adults: 0, children: 2 });
-    const issues = validateRoom(r);
-    expect(issues.some((i) => i.code === "min_adults_per_room")).toBe(true);
-  });
-
-  it("counts under-2s toward the 6-guest total", () => {
-    const r = room({ adults: 2, children: 3, under2: 1 });
-    expect(totalGuests(r)).toBe(6);
-    expect(validateRoom(r)).toEqual([]);
-
-    const over = room({ adults: 2, children: 4, under2: 1 });
-    expect(validateRoom(over).some((i) => i.code === "max_guests_per_room")).toBe(
-      true
-    );
+  it("rejects a room with no adult or child", () => {
+    const codes = validateRoom(room({ adults: 0, children: 0, under2: 1 })).map((i) => i.code);
+    expect(codes).toEqual(["empty_room"]);
   });
 });
 
 describe("canIncrement / canDecrement", () => {
-  it("blocks adding a guest once the room has 6", () => {
-    const r = room({ adults: 2, children: 4 });
-    const result = canIncrement(r, "children");
-    expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.reason).toMatch(/full/i);
-      expect(result.reason).toMatch(/add another room/i);
+  it("blocks a 5th person and points to another room", () => {
+    for (const who of ["adults", "children"] as const) {
+      const result = canIncrement(room({ adults: 3, children: 1 }), who);
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.reason).toMatch(/add another room/i);
     }
   });
 
-  it("blocks a 7th adult", () => {
-    const r = room({ adults: 6, children: 0 });
-    const result = canIncrement(r, "adults");
-    expect(result.ok).toBe(false);
+  it("allows removing the last adult, but not going below zero", () => {
+    expect(canDecrement(room({ adults: 1, children: 2 }), "adults").ok).toBe(true);
+    expect(canDecrement(room({ adults: 0, children: 2 }), "adults").ok).toBe(false);
+  });
+});
+
+describe("connecting rooms", () => {
+  const three = () => [room({}), room({}), room({})];
+
+  it("accepts exactly two flagged rooms, or none", () => {
+    expect(validateBooking(three())).toEqual([]);
+    const asked = setConnectingPair(three(), [0, 2]);
+    expect(connectingPair(asked)).toEqual([0, 2]);
+    expect(validateBooking(asked)).toEqual([]);
   });
 
-  it("allows adding a child when under both limits", () => {
-    const r = room({ adults: 2, children: 2 });
-    expect(canIncrement(r, "children").ok).toBe(true);
+  it("rejects one or three flagged rooms", () => {
+    expect(validateBooking([room({ connecting: true })])).toHaveLength(1);
+    expect(validateBooking(three().map((r) => ({ ...r, connecting: true })))).toHaveLength(1);
   });
 
-  it("blocks removing the last adult", () => {
-    const r = room({ adults: 1, children: 2 });
-    const result = canDecrement(r, "adults");
-    expect(result.ok).toBe(false);
-  });
-
-  it("allows removing an adult when 2 or more remain", () => {
-    const r = room({ adults: 2, children: 2 });
-    expect(canDecrement(r, "adults").ok).toBe(true);
+  it("drops the request when one of the two rooms is removed", () => {
+    const asked = setConnectingPair(three(), [0, 2]);
+    expect(connectingPair(withoutRoom(asked, asked[1].localId))).toEqual([0, 1]);
+    expect(withoutRoom(asked, asked[2].localId).some((r) => r.connecting)).toBe(false);
   });
 });
 

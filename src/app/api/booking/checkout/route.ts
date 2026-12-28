@@ -166,6 +166,7 @@ export async function POST(req: Request) {
     );
   }
 
+  const leadRoomIndex = draft.rooms.findIndex((r) => r.adults > 0);
   for (let i = 0; i < draft.rooms.length; i++) {
     const room = draft.rooms[i];
     const roomTotal = total.rooms[i];
@@ -191,6 +192,7 @@ export async function POST(req: Request) {
         under2: room.under2,
         cribs: room.cribs,
         cots: room.cots,
+        connecting: room.connecting ?? false,
         subtotal_cents: roomTotal.subtotalCents,
       })
       .select("id")
@@ -208,11 +210,11 @@ export async function POST(req: Request) {
       age_category: GuestAgeCategory;
       age: number | null;
     }[] = [
-      // Only the lead guest is named, so they are the first adult of the first room.
+      // Only the lead guest is named, so they are the first adult listed.
       ...details.adults.map((g, n) => ({
         booking_room_id: (bookingRoom as { id: string }).id,
-        first_name: g.firstName || (i === 0 && n === 0 ? draft.lead.firstName : null),
-        last_name: g.lastName || (i === 0 && n === 0 ? draft.lead.lastName : null),
+        first_name: g.firstName || (i === leadRoomIndex && n === 0 ? draft.lead.firstName : null),
+        last_name: g.lastName || (i === leadRoomIndex && n === 0 ? draft.lead.lastName : null),
         age_category: "adult" as GuestAgeCategory,
         age: null,
       })),

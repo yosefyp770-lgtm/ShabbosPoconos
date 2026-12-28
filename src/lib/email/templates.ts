@@ -1,5 +1,6 @@
 import { EVENT } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
+import { roomSummary } from "@/lib/booking/roomSummary";
 import type { BookingWithDetails } from "@/lib/data/booking";
 
 function layout(title: string, bodyHtml: string): string {
@@ -39,15 +40,7 @@ function layout(title: string, bodyHtml: string): string {
 function roomsSummaryHtml(booking: BookingWithDetails): string {
   return booking.booking_rooms
     .map((room, i) => {
-      const bits = [
-        `${room.adults} adult${room.adults === 1 ? "" : "s"}`,
-        room.children > 0 ? `${room.children} child${room.children === 1 ? "" : "ren"}` : null,
-        room.under2 > 0 ? `${room.under2} under 2` : null,
-        room.cribs > 0 ? `${room.cribs} crib${room.cribs === 1 ? "" : "s"}` : null,
-        room.cots > 0 ? `${room.cots} cot${room.cots === 1 ? "" : "s"}` : null,
-      ]
-        .filter(Boolean)
-        .join(", ");
+      const bits = roomSummary(room);
       return `<p style="margin:0 0 8px;font-size:14px;"><strong>Room ${i + 1}: ${room.room_type_name_snapshot}</strong><br/>${bits}<br/>${formatCents(room.subtotal_cents)}</p>`;
     })
     .join("");

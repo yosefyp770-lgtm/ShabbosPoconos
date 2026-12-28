@@ -1,3 +1,4 @@
+import { validateBooking } from "./limits";
 import type { RoomSelection } from "./types";
 
 export interface GuestDetail {
@@ -98,7 +99,10 @@ export function repairDraft(
 ): BookingDraft | null {
   if (!Array.isArray(draft.rooms) || draft.rooms.length === 0) return null;
   if (validRoomTypeIds.length === 0) return null;
-  if (draft.rooms.every((r) => validRoomTypeIds.includes(r.roomTypeId))) return draft;
+  if (draft.rooms.every((r) => validRoomTypeIds.includes(r.roomTypeId))) {
+    // Saved before the room limits changed: step 1 is where that gets fixed.
+    return validateBooking(draft.rooms).length > 0 ? { ...draft, step: 1 } : draft;
+  }
   return {
     ...draft,
     step: 1,

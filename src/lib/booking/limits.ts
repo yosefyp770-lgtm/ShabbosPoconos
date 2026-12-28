@@ -1,13 +1,15 @@
 import { ROOM_LIMITS, ADDON_LIMITS } from "@/lib/config";
+import { connectingPair } from "./connecting";
 import type { RoomSelection, ValidationIssue } from "./types";
+
 /** "One crib per room." / "Up to 2 cribs per room." */
 function addonLimitMessage(max: number, one: string): string {
   return max === 1 ? `One ${one} per room.` : `Up to ${max} ${one}s per room.`;
 }
 
-
-export function totalGuests(room: RoomSelection): number {
-  return room.adults + room.children + room.under2;
+/** People who count toward the room limit. Under-2s don't. */
+export function countedGuests(room: RoomSelection): number {
+  return room.adults + room.children;
 }
 
 /** Can another guest of this category be added without breaking a limit? */
@@ -15,36 +17,20 @@ export function canIncrement(
   room: RoomSelection,
   category: "adults" | "children" | "under2"
 ): { ok: true } | { ok: false; reason: string } {
-  const projected = { ...room, [category]: room[category] + 1 };
-
-  if (totalGuests(projected) > ROOM_LIMITS.maxGuestsPerRoom) {
+  if (category !== "under2" && countedGuests(room) >= ROOM_LIMITS.maxGuestsPerRoom) {
     return {
       ok: false,
-      reason: `This room is full (${ROOM_LIMITS.maxGuestsPerRoom} guests). Add another room for more people.`,
-    };
-  }
-  if (category === "adults" && projected.adults > ROOM_LIMITS.maxAdultsPerRoom) {
-    return {
-      ok: false,
-      reason: `A room can have at most ${ROOM_LIMITS.maxAdultsPerRoom} adults. Add another room for more adults.`,
+      reason: `This room is full (${ROOM_LIMITS.maxGuestsPerRoom} people). Add another room for more people.`,
     };
   }
   return { ok: true };
 }
 
-/** Can a guest of this category be removed without breaking a limit (e.g. minimum 1 adult)? */
 export function canDecrement(
   room: RoomSelection,
   category: "adults" | "children" | "under2"
 ): { ok: true } | { ok: false; reason: string } {
-  if (room[category] <= 0) return { ok: false, reason: "Already at zero." };
-  if (category === "adults" && room.adults - 1 < ROOM_LIMITS.minAdultsPerRoom) {
-    return {
-      ok: false,
-      reason: `Every room needs at least ${ROOM_LIMITS.minAdultsPerRoom} adult.`,
-    };
-  }
-  return { ok: true };
+  return room[category] > 0 ? { ok: true } : { ok: false, reason: "Already at zero." };
 }
 
 export function canIncrementAddon(
@@ -64,27 +50,20 @@ export function canIncrementAddon(
 /** Full server-side (and client-side) validation of one room's guest counts. */
 export function validateRoom(room: RoomSelection): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  const total = totalGuests(room);
 
-  if (total > ROOM_LIMITS.maxGuestsPerRoom) {
+  const counted = countedGuests(room);
+  if (counted > ROOM_LIMITS.maxGuestsPerRoom) {
     issues.push({
       roomLocalId: room.localId,
       code: "max_guests_per_room",
-      message: `This room has ${total} guests, more than the ${ROOM_LIMITS.maxGuestsPerRoom} allowed. Add another room or remove guests.`,
+      message: `This room has ${counted} adults and children, more than the ${ROOM_LIMITS.maxGuestsPerRoom} allowed. Move some to another room.`,
     });
   }
-  if (room.adults > ROOM_LIMITS.maxAdultsPerRoom) {
+  if (counted === 0) {
     issues.push({
       roomLocalId: room.localId,
-      code: "max_adults_per_room",
-      message: `This room has ${room.adults} adults, more than the ${ROOM_LIMITS.maxAdultsPerRoom} allowed per room.`,
-    });
-  }
-  if (room.adults < ROOM_LIMITS.minAdultsPerRoom) {
-    issues.push({
-      roomLocalId: room.localId,
-      code: "min_adults_per_room",
-      message: `Every room needs at least ${ROOM_LIMITS.minAdultsPerRoom} adult.`,
+      code: "empty_room",
+      message: "Add at least one adult or child to this room.",
     });
   }
   if (room.cribs > ADDON_LIMITS.maxCribsPerRoom) {
@@ -105,5 +84,13 @@ export function validateRoom(room: RoomSelection): ValidationIssue[] {
 }
 
 export function validateBooking(rooms: RoomSelection[]): ValidationIssue[] {
-  return rooms.flatMap(validateRoom);
+  const issues = rooms.flatMap(validateRoom);
+  if (rooms.some((r) => r.connecting) && !connectingPair(rooms)) {
+    issues.push({
+      roomLocalId: rooms[0].localId,
+      code: "connecting_rooms",
+      message: "Choose two rooms to connect.",
+    });
+  }
+  return issues;
 }

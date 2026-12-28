@@ -14,6 +14,7 @@ export const RoomSelectionSchema = z.object({
   under2: z.number().int().min(0).max(20),
   cribs: z.number().int().min(0).max(10),
   cots: z.number().int().min(0).max(10),
+  connecting: z.boolean().optional(),
 });
 
 export const RoomGuestDetailsSchema = z.object({

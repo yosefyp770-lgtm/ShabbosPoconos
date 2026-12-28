@@ -10,6 +10,7 @@ interface RawBookingRoom {
   under2: number;
   cribs: number;
   cots: number;
+  connecting: boolean;
   rooms: { room_number: string | null } | null;
   guests: {
     first_name: string | null;
@@ -62,6 +63,7 @@ export async function getRoomingListRows(): Promise<(string | number)[][]> {
         r.under2,
         r.cribs,
         r.cots,
+        r.connecting ? "Yes" : "",
       ];
     });
 }

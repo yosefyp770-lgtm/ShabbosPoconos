@@ -124,6 +124,7 @@ export async function POST(req: Request) {
         under2: room.under2,
         cribs: room.cribs,
         cots: room.cots,
+        connecting: room.connecting ?? false,
         subtotal_cents: roomTotal.subtotalCents,
       })
       .select("id")

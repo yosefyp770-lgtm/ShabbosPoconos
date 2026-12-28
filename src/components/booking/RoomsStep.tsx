@@ -5,13 +5,14 @@ import {
   canDecrement,
   canIncrement,
   canIncrementAddon,
-  totalGuests,
 } from "@/lib/booking/limits";
+import { withoutRoom } from "@/lib/booking/connecting";
 import { createDefaultRoomSelection } from "@/lib/booking/defaults";
 import { formatCents } from "@/lib/booking/pricing";
 import type { ValidationIssue } from "@/lib/booking/types";
 import type { RoomSelection } from "@/lib/booking/types";
 import type { SiteSettings } from "@/lib/data/priceTable";
+import ConnectingRooms from "./ConnectingRooms";
 import Stepper from "./Stepper";
 
 /** $250 rather than $250.00; cents still show when a price has them. */
@@ -41,7 +42,7 @@ export default function RoomsStep({
   }
 
   function removeRoom(localId: string) {
-    onChange(rooms.filter((r) => r.localId !== localId));
+    onChange(withoutRoom(rooms, localId));
   }
 
   const hasBlockingIssues = validationIssues.length > 0;
@@ -120,19 +121,18 @@ export default function RoomsStep({
                 />
               </div>
 
-              {totalGuests(room) >= ROOM_LIMITS.maxGuestsPerRoom && (
-                <p role="status" className="pb-3 text-sm text-gold-dark">
-                  This room is full ({ROOM_LIMITS.maxGuestsPerRoom} guests).{" "}
-                  <button
-                    type="button"
-                    onClick={addRoom}
-                    className="min-h-11 font-medium underline underline-offset-4 hover:text-navy"
-                  >
-                    Add another room
-                  </button>{" "}
-                  for more people.
-                </p>
-              )}
+              <p className="pb-3 text-sm text-gold-dark">
+                Up to {ROOM_LIMITS.maxGuestsPerRoom} adults and children per
+                room, plus any babies under 2.{" "}
+                <button
+                  type="button"
+                  onClick={addRoom}
+                  className="min-h-11 font-medium underline underline-offset-4 hover:text-navy"
+                >
+                  Add another room
+                </button>{" "}
+                for more people.
+              </p>
 
               <div className="mt-2 flex flex-wrap gap-x-8 gap-y-1 border-t border-gold/30 pt-3">
                 <Stepper
@@ -176,6 +176,8 @@ export default function RoomsStep({
       >
         + Add Another Room
       </button>
+
+      <ConnectingRooms rooms={rooms} onChange={onChange} />
 
       <div className="mt-8 flex justify-end">
         <button

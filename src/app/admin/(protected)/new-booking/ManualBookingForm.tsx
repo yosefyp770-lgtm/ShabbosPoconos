@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AGE_CATEGORIES } from "@/lib/config";
+import { withoutRoom } from "@/lib/booking/connecting";
 import { createDefaultRoomSelection } from "@/lib/booking/defaults";
 import { canDecrement, canIncrement, validateBooking } from "@/lib/booking/limits";
 import { calculateBookingTotal, formatCents } from "@/lib/booking/pricing";
@@ -12,6 +13,7 @@ import {
   type RoomGuestDetails,
 } from "@/lib/booking/draft";
 import type { SiteSettings } from "@/lib/data/priceTable";
+import ConnectingRooms from "@/components/booking/ConnectingRooms";
 import Stepper from "@/components/booking/Stepper";
 
 export default function ManualBookingForm({ settings }: { settings: SiteSettings }) {
@@ -85,7 +87,7 @@ export default function ManualBookingForm({ settings }: { settings: SiteSettings
   }
 
   function removeRoom(localId: string) {
-    setRooms((rs) => rs.filter((r) => r.localId !== localId));
+    setRooms((rs) => withoutRoom(rs, localId));
     setGuestDetails((gd) => {
       const next = { ...gd };
       delete next[localId];
@@ -216,6 +218,8 @@ export default function ManualBookingForm({ settings }: { settings: SiteSettings
         >
           + Add Another Room
         </button>
+
+        <ConnectingRooms rooms={rooms} onChange={setRooms} />
 
         <section className="border border-gold/30 rounded-sm bg-white/50 p-5 my-6">
           <h2 className="font-display text-lg text-navy mb-4">Discount / Payment / Email</h2>

@@ -118,6 +118,7 @@ export interface BookingRoomRow {
   under2: number;
   cribs: number;
   cots: number;
+  connecting: boolean;
   subtotal_cents: number;
   created_at: string;
   updated_at: string;

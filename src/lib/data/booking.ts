@@ -33,6 +33,7 @@ async function loadBookingDetails(
     .from("booking_rooms")
     .select("*, guests(*)")
     .eq("booking_id", booking.id)
+    .order("created_at")
     .returns<(BookingRoomRow & { guests: GuestRow[] })[]>();
 
   const { data: payments } = await db

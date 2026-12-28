@@ -8,6 +8,8 @@ export interface RoomSelection {
   under2: number;
   cribs: number;
   cots: number;
+  /** Asked to connect to the other flagged room. Two rooms per booking, or none. */
+  connecting?: boolean;
 }
 
 /** Per-room-type prices, in whole cents, as currently stored (admin-editable). */
@@ -56,8 +58,8 @@ export interface BookingTotal {
 
 export type LimitReasonCode =
   | "max_guests_per_room"
-  | "max_adults_per_room"
-  | "min_adults_per_room"
+  | "empty_room"
+  | "connecting_rooms"
   | "max_cribs_per_room"
   | "max_cots_per_room";
 

@@ -5,6 +5,7 @@ import type { BookingDraft } from "@/lib/booking/draft";
 import type { SiteSettings } from "@/lib/data/priceTable";
 import type { BookingTotal } from "@/lib/booking/types";
 import { formatCents } from "@/lib/booking/pricing";
+import { roomSummary } from "@/lib/booking/roomSummary";
 
 export default function ReviewStep({
   draft,
@@ -88,16 +89,7 @@ export default function ReviewStep({
             className="border border-gold/30 rounded-sm bg-white/50 p-5 sm:p-6 mb-6"
           >
             <h2 className="font-display text-lg text-navy mb-3">Room {i + 1}</h2>
-            <p className="text-sm text-navy/80 mb-4">
-              {[
-                `${room.adults} ${room.adults === 1 ? "adult" : "adults"}`,
-                room.children > 0 &&
-                  `${room.children} ${room.children === 1 ? "child" : "children"}`,
-                room.under2 > 0 && `${room.under2} under 2`,
-              ]
-                .filter(Boolean)
-                .join(", ")}
-            </p>
+            <p className="text-sm text-navy/80 mb-4">{roomSummary(room)}</p>
             {roomTotal && (
               <div className="text-sm space-y-0.5">
                 {roomTotal.lineItems.map((li) => (

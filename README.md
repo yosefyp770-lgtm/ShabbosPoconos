@@ -70,6 +70,7 @@ connect everything for real.
    - `supabase/migrations/0004_manual_booking.sql`
    - `supabase/migrations/0005_fix_holds_and_lock_functions.sql`
    - `supabase/migrations/0006_room_limits.sql`
+   - `supabase/migrations/0007_four_per_room_and_connecting_rooms.sql`
 5. Go to **Settings → API** in the left sidebar. You'll need three values
    from this page in a minute:
    - **Project URL**
