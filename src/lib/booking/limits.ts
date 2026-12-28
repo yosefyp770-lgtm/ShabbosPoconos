@@ -12,15 +12,21 @@ export function countedGuests(room: RoomSelection): number {
   return room.adults + room.children;
 }
 
+/** How many adults and children fit: more when it's only children. */
+export function guestLimit(adults: number): number {
+  return adults === 0 ? ROOM_LIMITS.maxChildrenWithoutAdult : ROOM_LIMITS.maxGuestsPerRoom;
+}
+
 /** Can another guest of this category be added without breaking a limit? */
 export function canIncrement(
   room: RoomSelection,
   category: "adults" | "children" | "under2"
 ): { ok: true } | { ok: false; reason: string } {
-  if (category !== "under2" && countedGuests(room) >= ROOM_LIMITS.maxGuestsPerRoom) {
+  const limit = guestLimit(category === "adults" ? room.adults + 1 : room.adults);
+  if (category !== "under2" && countedGuests(room) >= limit) {
     return {
       ok: false,
-      reason: `This room is full (${ROOM_LIMITS.maxGuestsPerRoom} people). Add another room for more people.`,
+      reason: `This room is full (${limit} people). Add another room for more people.`,
     };
   }
   return { ok: true };
@@ -52,11 +58,12 @@ export function validateRoom(room: RoomSelection): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
 
   const counted = countedGuests(room);
-  if (counted > ROOM_LIMITS.maxGuestsPerRoom) {
+  const limit = guestLimit(room.adults);
+  if (counted > limit) {
     issues.push({
       roomLocalId: room.localId,
       code: "max_guests_per_room",
-      message: `This room has ${counted} adults and children, more than the ${ROOM_LIMITS.maxGuestsPerRoom} allowed. Move some to another room.`,
+      message: `This room has ${counted} adults and children, more than the ${limit} allowed. Move some to another room.`,
     });
   }
   if (counted === 0) {

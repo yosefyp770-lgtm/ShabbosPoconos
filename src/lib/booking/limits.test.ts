@@ -14,13 +14,14 @@ function room(overrides: Partial<RoomSelection>): RoomSelection {
   return { ...createDefaultRoomSelection(), adults: 2, children: 2, ...overrides };
 }
 
-describe("guest limits: 4 per room, any mix, under-2s not counted", () => {
+describe("guest limits: 4 per room, or 6 children with no adult, under-2s not counted", () => {
   it.each([
     [4, 0],
     [3, 1],
     [2, 2],
     [1, 3],
     [0, 4],
+    [0, 6],
     [0, 1],
   ])("allows %i adults + %i children", (adults, children) => {
     expect(validateRoom(room({ adults, children }))).toEqual([]);
@@ -29,7 +30,8 @@ describe("guest limits: 4 per room, any mix, under-2s not counted", () => {
   it.each([
     [5, 0],
     [2, 3],
-    [0, 5],
+    [1, 4],
+    [0, 7],
   ])("rejects %i adults + %i children", (adults, children) => {
     const codes = validateRoom(room({ adults, children })).map((i) => i.code);
     expect(codes).toEqual(["max_guests_per_room"]);
@@ -54,6 +56,16 @@ describe("canIncrement / canDecrement", () => {
       expect(result.ok).toBe(false);
       if (!result.ok) expect(result.reason).toMatch(/add another room/i);
     }
+  });
+
+  it("takes 6 children without an adult, then no more of anyone", () => {
+    expect(canIncrement(room({ adults: 0, children: 5 }), "children").ok).toBe(true);
+    expect(canIncrement(room({ adults: 0, children: 6 }), "children").ok).toBe(false);
+  });
+
+  it("lets an adult join only while the room would stay within 4", () => {
+    expect(canIncrement(room({ adults: 0, children: 3 }), "adults").ok).toBe(true);
+    expect(canIncrement(room({ adults: 0, children: 4 }), "adults").ok).toBe(false);
   });
 
   it("allows removing the last adult, but not going below zero", () => {

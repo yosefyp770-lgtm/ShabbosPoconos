@@ -24,8 +24,11 @@ test("a room takes any 4 adults and children, plus any number of babies", async 
   await expect(button(page, /^Increase Children/)).toBeDisabled();
   for (let i = 0; i < 5; i++) await button(page, /^Increase Under 2/).click();
 
-  // A room needs no adult.
+  // A room needs no adult, and then takes 6 children.
   await button(page, /^Decrease Adults/).click();
+  for (let i = 0; i < 3; i++) await button(page, /^Increase Children/).click();
+  await expect(button(page, /^Increase Children/)).toBeDisabled();
+  await expect(button(page, /^Increase Adults/)).toBeDisabled();
   await button(page, /^Continue$/).click();
   await expect(page.getByRole("heading", { name: /your details/i })).toBeVisible();
 });

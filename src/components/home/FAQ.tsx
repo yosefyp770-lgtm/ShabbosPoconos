@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Is there a limit on how many people can stay in one room?",
-    a: "Yes, up to 4 people per room, in any mix of adults and children. Babies under 2 don't count toward the limit.",
+    a: "Yes, up to 4 people per room, in any mix of adults and children. A room with no adults can have up to 6 children. Babies under 2 don't count toward the limit.",
   },
   {
     q: "Can we add a crib or cot?",
