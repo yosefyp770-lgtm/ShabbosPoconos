@@ -8,10 +8,11 @@ export function isResendConfigured(): boolean {
 let cached: Resend | null = null;
 
 export function resendClient(): Resend {
-  if (!process.env.RESEND_API_KEY) {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) {
     throw new Error("Resend is not configured. Set RESEND_API_KEY.");
   }
-  if (!cached) cached = new Resend(process.env.RESEND_API_KEY);
+  if (!cached) cached = new Resend(key);
   return cached;
 }
 
