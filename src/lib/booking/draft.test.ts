@@ -27,10 +27,10 @@ describe("repairDraft", () => {
 
   it("returns to step 1 when a saved room is over today's limits", () => {
     const draft = draftWith("a");
-    draft.rooms[0].children = 4;
+    draft.rooms[0].children = 6;
     const fixed = repairDraft(draft, ["a"]);
     expect(fixed?.step).toBe(1);
-    expect(fixed?.rooms[0].children).toBe(4);
+    expect(fixed?.rooms[0].children).toBe(6);
   });
 
   it("discards an empty or unusable draft", () => {
