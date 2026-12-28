@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TextOrWhatsApp from "@/components/TextOrWhatsApp";
+import { concertCodeFor } from "@/lib/concertCode";
 import { EVENT } from "@/lib/config";
 import { getBookingByReference } from "@/lib/data/booking";
 import { formatCents } from "@/lib/booking/pricing";
@@ -19,6 +20,7 @@ export default async function ConfirmationPage({
   if (!booking) notFound();
 
   const isPaid = booking.status === "paid" || booking.status === "flagged";
+  const concertCode = concertCodeFor(booking);
   const isPartial = booking.status === "partially_paid";
   const totalPaid = booking.payments
     .filter((p) => p.status !== "refunded")
@@ -58,6 +60,19 @@ export default async function ConfirmationPage({
           {booking.reference}
         </p>
       </div>
+
+      {concertCode && (
+        <div className="mb-6 rounded-sm bg-navy p-6 text-center text-cream">
+          <p>Your code for 15% off tickets to the Midwinter Concert</p>
+          <p className="font-display mt-2 text-2xl tracking-wide text-gold">{concertCode}</p>
+          <p className="mt-2 text-sm text-cream/80">
+            Use it at{" "}
+            <a href="https://midwinterconcert.com" className="underline underline-offset-4">
+              midwinterconcert.com
+            </a>
+          </p>
+        </div>
+      )}
 
       {booking.booking_rooms.map((room, i) => (
         <div key={room.id} className="border border-gold/30 rounded-sm bg-white/50 p-6 mb-4">

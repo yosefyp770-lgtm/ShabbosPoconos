@@ -239,3 +239,22 @@ summary:focus-visible {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* The flyer picture melts into the banner's own dark blue. */
+.concert-photo {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 6%);
+  mask-image: linear-gradient(to top, transparent, #000 6%);
+}
+@media (min-width: 1024px) {
+  .concert-photo {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 15%);
+    mask-image: linear-gradient(to left, transparent, #000 15%);
+  }
+}
+/* Wider than the banner's content: soften the picture's left edge as well. */
+@media (min-width: 1281px) {
+  .concert-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 85%, transparent);
+  }
+}

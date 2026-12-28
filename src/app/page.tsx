@@ -6,6 +6,7 @@ import EitanKatzFeature from "@/components/home/EitanKatzFeature";
 import CulinaryFeature from "@/components/home/CulinaryFeature";
 import HotelSection from "@/components/home/HotelSection";
 import FAQ from "@/components/home/FAQ";
+import ConcertBanner from "@/components/home/ConcertBanner";
 import ContactSection from "@/components/home/ContactSection";
 
 // Whether bookings are open is admin-editable and must always be current.
@@ -54,6 +55,7 @@ export default async function HomePage() {
       <CulinaryFeature />
       <HotelSection />
       <FAQ />
+      <ConcertBanner />
       <ContactSection />
     </>
   );
