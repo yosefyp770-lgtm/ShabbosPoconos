@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import TextOrWhatsApp from "@/components/TextOrWhatsApp";
 import { EVENT } from "@/lib/config";
 import { getBookingByReference } from "@/lib/data/booking";
 import { formatCents } from "@/lib/booking/pricing";
@@ -101,11 +102,8 @@ export default async function ConfirmationPage({
       </div>
 
       <p className="text-center text-sm text-navy/60 mt-10">
-        Questions about your booking? Contact us at{" "}
-        <a href={EVENT.phoneHref} className="underline underline-offset-4">
-          {EVENT.phone}
-        </a>{" "}
-        or{" "}
+        Questions about your booking? <TextOrWhatsApp linkClassName="underline underline-offset-4" />, or
+        email{" "}
         <a href={EVENT.emailHref} className="underline underline-offset-4">
           {EVENT.email}
         </a>

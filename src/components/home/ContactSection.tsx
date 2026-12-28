@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EVENT } from "@/lib/config";
+import TextOrWhatsApp from "@/components/TextOrWhatsApp";
 
 export default function ContactSection() {
   return (
@@ -8,9 +9,9 @@ export default function ContactSection() {
         <div>
           <h2 className="font-title text-5xl sm:text-6xl">Join us for Shabbos</h2>
           <p className="mt-3 flex flex-col text-lg sm:flex-row sm:gap-6">
-            <a href={EVENT.phoneHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
-              {EVENT.phone}
-            </a>
+            <span className="flex flex-wrap items-center gap-x-1.5">
+              <TextOrWhatsApp linkClassName="inline-flex min-h-11 items-center underline underline-offset-4" />
+            </span>
             <a href={EVENT.emailHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
               {EVENT.email}
             </a>
