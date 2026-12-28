@@ -1,5 +1,5 @@
 import { concertCodeFor } from "@/lib/concertCode";
-import { EVENT } from "@/lib/config";
+import { CANCELLATION_POLICY, EVENT } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
 import { roomSummary } from "@/lib/booking/roomSummary";
 import type { BookingWithDetails } from "@/lib/data/booking";
@@ -76,6 +76,7 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
     <strong>Paid:</strong> ${formatCents(totalPaid)}
     ${balance > 0 ? `<br/><strong>Balance Due:</strong> ${formatCents(balance)}` : ""}</p>
     ${concertCode ? `<p style="font-size:14px;">Your code for 15% off tickets to the Midwinter Concert: <strong>${escapeHtml(concertCode)}</strong><br/>Use it at midwinterconcert.com.</p>` : ""}
+    <p style="font-size:14px;"><strong>Cancellations:</strong> ${CANCELLATION_POLICY.refund} ${CANCELLATION_POLICY.lastDay} ${CANCELLATION_POLICY.after}</p>
     <p style="font-size:14px;">Questions? Text or WhatsApp us at ${EVENT.phone}, or reply to this email.</p>
     ${flagged ? `<p style="font-size:12px;color:#755F2E;">Our team is confirming your exact room number and will follow up shortly.</p>` : ""}
   `;

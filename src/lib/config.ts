@@ -34,6 +34,14 @@ export const EVENT = {
   emailHref: "mailto:shabbospoconos@gmail.com",
 } as const;
 
+/** More than 7 days before Friday, January 29 means January 21 is the last day. */
+export const CANCELLATION_POLICY = {
+  refund:
+    "Cancel more than 7 days before the event starts and we'll refund 50% of what you paid.",
+  lastDay: "The last day to cancel for a refund is Thursday, January 21, 2027.",
+  after: "After that, bookings are non-refundable.",
+} as const;
+
 /** Ages are measured as of this date (see Section 3 of the brief). */
 export const AGE_REFERENCE_DATE = "2027-01-29";
 

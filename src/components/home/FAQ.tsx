@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CANCELLATION_POLICY } from "@/lib/config";
 
 const FAQS = [
   {
@@ -23,7 +24,7 @@ const FAQS = [
   },
   {
     q: "What is the cancellation policy?",
-    a: "See our Terms & Cancellation Policy page.",
+    a: `${CANCELLATION_POLICY.refund} ${CANCELLATION_POLICY.lastDay} ${CANCELLATION_POLICY.after}`,
     link: { href: "/terms", label: "Terms & Cancellation Policy" },
   },
 ];

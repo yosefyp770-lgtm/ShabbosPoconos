@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { BookingDraft } from "@/lib/booking/draft";
 import type { SiteSettings } from "@/lib/data/priceTable";
 import type { BookingTotal } from "@/lib/booking/types";
+import { CANCELLATION_POLICY } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
 import { roomSummary } from "@/lib/booking/roomSummary";
 
@@ -133,6 +134,10 @@ export default function ReviewStep({
             will be payable later by a link we&apos;ll send you.
           </p>
         )}
+        <p className="text-sm text-navy/70 mb-4">
+          {CANCELLATION_POLICY.refund} {CANCELLATION_POLICY.lastDay}{" "}
+          {CANCELLATION_POLICY.after}
+        </p>
         <label className="flex items-start gap-3 text-sm text-navy/80">
           <input
             type="checkbox"
