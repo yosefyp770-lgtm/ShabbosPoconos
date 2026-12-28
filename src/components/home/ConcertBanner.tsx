@@ -1,9 +1,16 @@
 import Image from "next/image";
 
+const TICKETS_URL = "https://www.tickettailor.com/events/poconosmikvah/2535888";
+
 export default function ConcertBanner() {
   return (
     <section className="overflow-hidden bg-linear-to-b from-[#0b1838] via-[#0a1330] via-60% to-[#0b0f24] text-cream">
-      <div className="mx-auto max-w-[1280px] lg:grid lg:grid-cols-[62.6%_1fr] lg:items-center">
+      <a
+        href={TICKETS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mx-auto block max-w-[1280px] -outline-offset-4 lg:grid lg:grid-cols-[62.6%_1fr] lg:items-center"
+      >
         <div className="concert-photo relative aspect-[1236/742]">
           <Image
             src="/images/home/midwinter-concert.jpg"
@@ -31,8 +38,9 @@ export default function ConcertBanner() {
           <p className="font-accent mt-1 text-xl lg:text-2xl">
             at the Kalahari Convention Center
           </p>
+          <span className="sr-only">Purchase concert tickets (opens in a new tab)</span>
         </div>
-      </div>
+      </a>
     </section>
   );
 }
