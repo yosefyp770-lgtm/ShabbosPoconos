@@ -19,7 +19,9 @@ export default async function ConfirmationPage({
 
   const isPaid = booking.status === "paid" || booking.status === "flagged";
   const isPartial = booking.status === "partially_paid";
-  const totalPaid = booking.payments.reduce((sum, p) => sum + p.amount_cents, 0);
+  const totalPaid = booking.payments
+    .filter((p) => p.status !== "refunded")
+    .reduce((sum, p) => sum + p.amount_cents, 0);
   const balanceDue = Math.max(0, booking.total_cents - totalPaid);
 
   return (

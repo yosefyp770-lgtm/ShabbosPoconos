@@ -60,7 +60,9 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
   subject: string;
   html: string;
 } {
-  const totalPaid = booking.payments.reduce((s, p) => s + p.amount_cents, 0);
+  const totalPaid = booking.payments
+    .filter((p) => p.status !== "refunded")
+    .reduce((s, p) => s + p.amount_cents, 0);
   const balance = Math.max(0, booking.total_cents - totalPaid);
 
   const body = `

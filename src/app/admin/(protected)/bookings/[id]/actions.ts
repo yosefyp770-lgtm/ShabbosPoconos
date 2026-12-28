@@ -56,25 +56,9 @@ export async function assignRoomNumber(formData: FormData) {
   revalidatePath(`/admin/bookings/${bookingId}`);
 }
 
-export async function recordPayment(formData: FormData) {
-  const admin = await getAdminUser();
-  if (!admin) throw new Error("Not authorized");
-
-  const bookingId = String(formData.get("bookingId"));
-  const amountCents = Math.round(Number(formData.get("amount")) * 100);
-  const method = String(formData.get("method"));
-  const note = String(formData.get("note") || "");
-
+/** Sets paid / partially paid / unpaid from the payments that still stand. */
+async function updatePaidStatus(bookingId: string) {
   const db = supabaseAdmin();
-  await db.from("payments").insert({
-    booking_id: bookingId,
-    amount_cents: amountCents,
-    method,
-    status: "paid",
-    note: note || null,
-    recorded_by: admin.id,
-  });
-
   const { data: booking } = await db
     .from("bookings")
     .select("total_cents, status")
@@ -96,9 +80,38 @@ export async function recordPayment(formData: FormData) {
   if (b && b.status !== "cancelled") {
     await db
       .from("bookings")
-      .update({ status: totalPaid >= b.total_cents ? "paid" : "partially_paid" })
+      .update({
+        status:
+          totalPaid >= b.total_cents
+            ? "paid"
+            : totalPaid > 0
+              ? "partially_paid"
+              : "pending_payment",
+      })
       .eq("id", bookingId);
   }
+}
+
+export async function recordPayment(formData: FormData) {
+  const admin = await getAdminUser();
+  if (!admin) throw new Error("Not authorized");
+
+  const bookingId = String(formData.get("bookingId"));
+  const amountCents = Math.round(Number(formData.get("amount")) * 100);
+  const method = String(formData.get("method"));
+  const note = String(formData.get("note") || "");
+
+  const db = supabaseAdmin();
+  await db.from("payments").insert({
+    booking_id: bookingId,
+    amount_cents: amountCents,
+    method,
+    status: "paid",
+    note: note || null,
+    recorded_by: admin.id,
+  });
+
+  await updatePaidStatus(bookingId);
 
   await logAdminAction(admin.id, "record_payment", "booking", bookingId, { amountCents, method });
   revalidatePath(`/admin/bookings/${bookingId}`);
@@ -174,6 +187,7 @@ export async function refundPayment(formData: FormData) {
     .from("payments")
     .update({ status: "refunded", stripe_refund_id: refund.id })
     .eq("id", paymentId);
+  await updatePaidStatus(bookingId);
 
   await logAdminAction(admin.id, "refund_payment", "payment", paymentId, {
     refundId: refund.id,

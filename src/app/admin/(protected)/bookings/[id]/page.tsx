@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ActionButton from "@/components/admin/ActionButton";
 import { getBookingById } from "@/lib/data/booking";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { formatCents } from "@/lib/booking/pricing";
@@ -138,13 +139,15 @@ export default async function AdminBookingDetailPage({
                 <td className="py-2">{p.status}</td>
                 <td className="py-2">
                   {p.status === "paid" && p.stripe_payment_intent_id && (
-                    <form action={refundPayment}>
-                      <input type="hidden" name="bookingId" value={booking.id} />
-                      <input type="hidden" name="paymentId" value={p.id} />
-                      <button className="label text-[11px] text-red-700 underline underline-offset-4">
-                        Refund
-                      </button>
-                    </form>
+                    <ActionButton
+                      action={refundPayment}
+                      fields={{ bookingId: booking.id, paymentId: p.id }}
+                      label="Refund"
+                      pendingLabel="Refunding…"
+                      doneMessage="Refunded."
+                      confirmMessage={`Refund ${formatCents(p.amount_cents)} to ${booking.lead_first_name} ${booking.lead_last_name}? This can't be undone. The room stays booked unless you also cancel the booking.`}
+                      className="label text-[11px] text-red-700 underline underline-offset-4"
+                    />
                   )}
                 </td>
               </tr>
@@ -178,19 +181,24 @@ export default async function AdminBookingDetailPage({
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <form action={resendConfirmationEmail}>
-          <input type="hidden" name="bookingId" value={booking.id} />
-          <button className="label text-xs border border-gold px-5 py-3 rounded-sm hover:bg-gold/10">
-            Resend Confirmation Email
-          </button>
-        </form>
+        <ActionButton
+          action={resendConfirmationEmail}
+          fields={{ bookingId: booking.id }}
+          label="Resend Confirmation Email"
+          pendingLabel="Sending…"
+          doneMessage={booking.lead_email ? `Sent to ${booking.lead_email}.` : "Sent to the organizer. This guest has no email address."}
+          className="label text-xs border border-gold px-5 py-3 rounded-sm hover:bg-gold/10"
+        />
         {booking.status !== "cancelled" && (
-          <form action={cancelBooking}>
-            <input type="hidden" name="bookingId" value={booking.id} />
-            <button className="label text-xs border border-red-300 text-red-700 px-5 py-3 rounded-sm hover:bg-red-50">
-              Cancel Booking
-            </button>
-          </form>
+          <ActionButton
+            action={cancelBooking}
+            fields={{ bookingId: booking.id }}
+            label="Cancel Booking"
+            pendingLabel="Cancelling…"
+            doneMessage="Booking cancelled."
+            confirmMessage="Cancel this booking and free its rooms? This doesn't refund any payment."
+            className="label text-xs border border-red-300 text-red-700 px-5 py-3 rounded-sm hover:bg-red-50"
+          />
         )}
       </div>
     </div>
