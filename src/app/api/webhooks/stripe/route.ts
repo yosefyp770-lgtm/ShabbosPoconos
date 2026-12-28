@@ -84,7 +84,7 @@ async function markPaidAndReleaseHolds(
 
 export async function POST(req: Request) {
   const signature = req.headers.get("stripe-signature");
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
 
   if (!signature || !webhookSecret) {
     return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });

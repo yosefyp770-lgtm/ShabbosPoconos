@@ -7,7 +7,7 @@ import { validateBooking } from "@/lib/booking/limits";
 import { BookingDraftSchema } from "@/lib/booking/serverSchema";
 import { generateBookingReference } from "@/lib/booking/reference";
 import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase/admin";
-import { isStripeConfigured, stripeClient } from "@/lib/stripe";
+import { isLiveKeyLocked, isStripeConfigured, stripeClient } from "@/lib/stripe";
 import { isCurrentlyShabbosOrYomTov } from "@/lib/shabbosClock";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import type { GuestAgeCategory } from "@/lib/supabase/types";
@@ -72,6 +72,13 @@ export async function POST(req: Request) {
 
   // The browser's total is never trusted — recompute from current database prices.
   const total = calculateBookingTotal(draft.rooms, settings.priceTable, settings.tax);
+
+  if (isLiveKeyLocked()) {
+    return NextResponse.json(
+      { error: `Online payment isn't open yet. Please call us at ${EVENT.phone}.` },
+      { status: 503 }
+    );
+  }
 
   if (!isSupabaseConfigured() || !isStripeConfigured()) {
     return NextResponse.json(
@@ -288,7 +295,8 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ url: session.url });
-  } catch {
+  } catch (err) {
+    console.error("Could not start Stripe checkout", err);
     for (const id of heldRoomIds) await db.rpc("release_room_hold", { p_room_id: id });
     await db.from("bookings").delete().eq("id", bookingId);
     return NextResponse.json(

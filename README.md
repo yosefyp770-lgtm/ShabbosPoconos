@@ -237,7 +237,9 @@ Do this only once you're fully happy with how the site works in test mode.
    in Live mode — it needs its own signing secret.
 4. In Vercel's environment variables, replace `STRIPE_SECRET_KEY` and
    `STRIPE_WEBHOOK_SECRET` with the new live values, then redeploy.
-5. Make a small real booking yourself with a real card to confirm it works,
+5. Add a variable named `ALLOW_LIVE_PAYMENTS` with the value `true`, then
+   redeploy. Until you do, the site refuses to use a live key.
+6. Make a small real booking yourself with a real card to confirm it works,
    then refund it from the Stripe dashboard (or from the booking's page in
    `/admin`).
 
