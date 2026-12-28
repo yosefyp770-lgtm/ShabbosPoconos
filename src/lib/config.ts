@@ -34,9 +34,15 @@ export const EVENT = {
   emailHref: "mailto:shabbospoconos@gmail.com",
 } as const;
 
+/** Shown wherever guests see prices. */
+export const PRICE_NOTE = "Prices include taxes and hotel fees.";
+
 export const CATERER = {
-  name: "Boosur Meat & Deli",
-  certifier: "Beis Din Minchas Chinuch of Tartikov",
+  name: "Mendy Fischer Catering",
+  preparedBy: "Boosur Meat & Deli",
+  /** The certification is the caterer's. */
+  certifier: "Rabbi Shlomo Halevi Appel",
+  certifierTitle: "Av Beis Din of Hadras Kodesh Svaliva",
 } as const;
 
 /** The admin 50% refund button stops working after this day (New York time). */

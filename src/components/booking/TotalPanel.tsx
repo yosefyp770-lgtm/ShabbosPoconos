@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PRICE_NOTE } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
 import type { BookingTotal } from "@/lib/booking/types";
 
@@ -38,6 +39,7 @@ function Breakdown({ total, taxLabel }: { total: BookingTotal; taxLabel: string 
         <span>Total</span>
         <span className="tabular-nums">{formatCents(total.totalCents)}</span>
       </div>
+      <p className="text-xs text-navy/70">{PRICE_NOTE}</p>
     </div>
   );
 }

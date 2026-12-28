@@ -78,7 +78,7 @@ export default async function AdminSettingsPage() {
 
         <div className="grid sm:grid-cols-3 gap-4">
           <label className="block">
-            <span className="label text-[11px] text-navy/60">Taxes/Fees mode</span>
+            <span className="label text-[11px] text-navy/60">Processing fee (website bookings)</span>
             <select name="taxMode" defaultValue={settings.tax.mode} className="input">
               <option value="none">None</option>
               <option value="percent">Percent</option>
@@ -86,7 +86,7 @@ export default async function AdminSettingsPage() {
             </select>
           </label>
           <label className="block">
-            <span className="label text-[11px] text-navy/60">Value</span>
+            <span className="label text-[11px] text-navy/60">Amount (% or $)</span>
             <input name="taxValue" type="number" step="0.01" defaultValue={settings.tax.value} className="input" />
           </label>
           <label className="block">

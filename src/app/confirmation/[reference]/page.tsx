@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { keptCents } from "@/lib/booking/refunds";
 import { notFound } from "next/navigation";
+import ConcertOffer from "@/components/confirmation/ConcertOffer";
+import RefreshUntilPaid from "@/components/confirmation/RefreshUntilPaid";
 import TextOrWhatsApp from "@/components/TextOrWhatsApp";
 import { concertCodeFor } from "@/lib/concertCode";
-import { EVENT } from "@/lib/config";
+import { EVENT, PRICE_NOTE } from "@/lib/config";
 import { getBookingByReference } from "@/lib/data/booking";
 import { formatCents } from "@/lib/booking/pricing";
 import { roomSummary } from "@/lib/booking/roomSummary";
@@ -47,9 +49,10 @@ export default async function ConfirmationPage({
           </h1>
           <p className="text-center text-navy/60 mb-8">
             We&apos;re confirming your payment — this usually takes just a
-            moment. Refresh this page shortly, or check your email for
-            confirmation.
+            moment. This page updates by itself, and we&apos;ll email your
+            confirmation too.
           </p>
+          {booking.status === "pending_payment" && <RefreshUntilPaid />}
         </>
       )}
 
@@ -60,18 +63,7 @@ export default async function ConfirmationPage({
         </p>
       </div>
 
-      {concertCode && (
-        <div className="mb-6 rounded-sm bg-navy p-6 text-center text-cream">
-          <p>Your code for 15% off tickets to the Midwinter Concert</p>
-          <p className="font-display mt-2 text-2xl tracking-wide text-gold">{concertCode}</p>
-          <p className="mt-2 text-sm text-cream/80">
-            Use it at{" "}
-            <a href="https://midwinterconcert.com" className="underline underline-offset-4">
-              midwinterconcert.com
-            </a>
-          </p>
-        </div>
-      )}
+      {concertCode && <ConcertOffer code={concertCode} reference={booking.reference} />}
 
       {booking.booking_rooms.map((room, i) => (
         <div key={room.id} className="border border-gold/30 rounded-sm bg-white/50 p-6 mb-4">
@@ -84,6 +76,12 @@ export default async function ConfirmationPage({
       ))}
 
       <div className="border border-gold/30 rounded-sm bg-white/50 p-6 mb-8">
+        {booking.tax_cents > 0 && (
+          <div className="flex justify-between text-navy/80 text-sm mb-1">
+            <span>{booking.tax_label}</span>
+            <span>{formatCents(booking.tax_cents)}</span>
+          </div>
+        )}
         <div className="flex justify-between text-navy/80 text-sm mb-1">
           <span>Total</span>
           <span>{formatCents(booking.total_cents)}</span>
@@ -98,6 +96,7 @@ export default async function ConfirmationPage({
             <span>{formatCents(balanceDue)}</span>
           </div>
         )}
+        <p className="mt-3 text-xs text-navy/70">{PRICE_NOTE}</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 justify-center">

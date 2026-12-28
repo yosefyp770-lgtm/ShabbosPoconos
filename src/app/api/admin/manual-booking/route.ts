@@ -28,7 +28,8 @@ export async function POST(req: Request) {
   }
 
   const settings = await getSiteSettings();
-  const total = calculateBookingTotal(input.rooms, settings.priceTable, settings.tax);
+  // The processing fee is only for cards on the website.
+  const total = calculateBookingTotal(input.rooms, settings.priceTable);
   const finalTotalCents = Math.max(0, total.totalCents - input.discountCents);
 
   if (input.discountCents > 0 && !input.discountReason) {
@@ -81,9 +82,8 @@ export async function POST(req: Request) {
         discount_cents: input.discountCents,
         discount_reason: input.discountReason || null,
         total_cents: finalTotalCents,
-        tax_mode: settings.tax.mode,
-        tax_value: settings.tax.value,
-        tax_label: settings.tax.label,
+        tax_mode: "none",
+        tax_value: 0,
         created_by: admin.id,
       })
       .select("id")

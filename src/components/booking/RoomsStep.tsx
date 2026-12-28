@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AGE_CATEGORIES, ROOM_LIMITS } from "@/lib/config";
+import { AGE_CATEGORIES, PRICE_NOTE, ROOM_LIMITS } from "@/lib/config";
 import {
   canDecrement,
   canIncrement,
@@ -94,7 +94,7 @@ export default function RoomsStep({
               </div>
               <p className="text-sm text-navy/60 mb-2">
                 {shortPrice(roomType?.roomPriceCents ?? 0)} for the weekend, plus
-                food per person
+                food per person. {PRICE_NOTE}
               </p>
 
               <div className="divide-y divide-gold/15">

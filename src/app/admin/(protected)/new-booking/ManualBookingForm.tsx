@@ -51,7 +51,7 @@ export default function ManualBookingForm({ settings }: { settings: SiteSettings
   const [success, setSuccess] = useState<string | null>(null);
 
   const total = useMemo(
-    () => calculateBookingTotal(rooms, settings.priceTable, settings.tax),
+    () => calculateBookingTotal(rooms, settings.priceTable),
     [rooms, settings]
   );
   const finalTotal = Math.max(0, total.totalCents - discountCents);

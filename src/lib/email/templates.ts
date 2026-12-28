@@ -1,5 +1,6 @@
 import { concertCodeFor } from "@/lib/concertCode";
-import { CANCELLATION_POLICY, EVENT } from "@/lib/config";
+import { CONCERT } from "@/lib/concert";
+import { CANCELLATION_POLICY, EVENT, PRICE_NOTE } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
 import { keptCents } from "@/lib/booking/refunds";
 import { roomSummary } from "@/lib/booking/roomSummary";
@@ -15,7 +16,7 @@ export function escapeHtml(value: string | null | undefined): string {
     .replace(/'/g, "&#39;");
 }
 
-function layout(title: string, bodyHtml: string): string {
+function layout(title: string, bodyHtml: string, bannerHtml = ""): string {
   return `<!DOCTYPE html>
 <html>
   <body style="margin:0;padding:0;background:#F1EDE4;font-family:Georgia,'Times New Roman',serif;color:#0D0E3C;">
@@ -41,12 +42,33 @@ function layout(title: string, bodyHtml: string): string {
                 Text or WhatsApp ${EVENT.phone} &middot; ${EVENT.email}
               </td>
             </tr>
+            ${bannerHtml}
           </table>
         </td>
       </tr>
     </table>
   </body>
 </html>`;
+}
+
+/** The concert, across the bottom of a paid guest's email. */
+function concertBannerHtml(code: string): string {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://shabbospoconos.com";
+  return `<tr>
+              <td style="background:#0a1330;padding:0;text-align:center;color:#F1EDE4;">
+                <a href="${CONCERT.ticketsUrl}" style="text-decoration:none;color:#F1EDE4;">
+                  <img src="${site}${CONCERT.image}" alt="${CONCERT.imageAlt}" width="560" style="display:block;width:100%;height:auto;border:0;" />
+                </a>
+                <div style="padding:24px 28px 28px;">
+                  <div style="font-size:26px;color:#C69C56;">15% off</div>
+                  <div style="font-size:20px;margin-top:4px;color:#ffffff;">tickets to the Midwinter Concert</div>
+                  <div style="font-size:14px;margin-top:8px;">${CONCERT.when}, at the ${CONCERT.where}</div>
+                  <div style="font-size:14px;margin-top:18px;">Your code: <strong style="font-size:18px;color:#ffffff;">${escapeHtml(code)}</strong></div>
+                  <a href="${CONCERT.ticketsUrl}" style="display:inline-block;margin-top:16px;padding:14px 28px;background:#C69C56;color:#0D0E3C;font-size:14px;font-weight:bold;text-decoration:none;">Get concert tickets</a>
+                  <div style="font-size:12px;margin-top:14px;">${CONCERT.codeStep}</div>
+                </div>
+              </td>
+            </tr>`;
 }
 
 function roomsSummaryHtml(booking: BookingWithDetails): string {
@@ -71,10 +93,11 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
     <p style="font-size:14px;">Thank you for booking ${EVENT.name}! Here is your confirmation.</p>
     <p style="font-size:14px;"><strong>Reference:</strong> ${booking.reference}</p>
     ${roomsSummaryHtml(booking)}
-    <p style="font-size:14px;margin-top:16px;"><strong>Total:</strong> ${formatCents(booking.total_cents)}<br/>
+    <p style="font-size:14px;margin-top:16px;">${booking.tax_cents > 0 ? `<strong>${escapeHtml(booking.tax_label)}:</strong> ${formatCents(booking.tax_cents)}<br/>` : ""}
+    <strong>Total:</strong> ${formatCents(booking.total_cents)}<br/>
     <strong>Paid:</strong> ${formatCents(totalPaid)}
-    ${balance > 0 ? `<br/><strong>Balance Due:</strong> ${formatCents(balance)}` : ""}</p>
-    ${concertCode ? `<p style="font-size:14px;">Your code for 15% off tickets to the Midwinter Concert: <strong>${escapeHtml(concertCode)}</strong><br/>Use it at midwinterconcert.com.</p>` : ""}
+    ${balance > 0 ? `<br/><strong>Balance Due:</strong> ${formatCents(balance)}` : ""}<br/>
+    <span style="font-size:12px;color:#755F2E;">${PRICE_NOTE}</span></p>
     <p style="font-size:14px;"><strong>Cancellations:</strong> ${CANCELLATION_POLICY.refund} ${CANCELLATION_POLICY.lastDay} ${CANCELLATION_POLICY.after}</p>
     <p style="font-size:14px;">Questions? Text or WhatsApp us at ${EVENT.phone}, or reply to this email.</p>
     ${flagged ? `<p style="font-size:12px;color:#755F2E;">Our team is confirming your exact room number and will follow up shortly.</p>` : ""}
@@ -82,7 +105,7 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
 
   return {
     subject: `Your booking is confirmed — ${booking.reference}`,
-    html: layout("Booking Confirmed", body),
+    html: layout("Booking Confirmed", body, concertCode ? concertBannerHtml(concertCode) : ""),
   };
 }
 

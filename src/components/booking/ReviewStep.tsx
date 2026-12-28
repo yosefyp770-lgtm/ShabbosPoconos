@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { BookingDraft } from "@/lib/booking/draft";
 import type { SiteSettings } from "@/lib/data/priceTable";
 import type { BookingTotal } from "@/lib/booking/types";
-import { CANCELLATION_POLICY } from "@/lib/config";
+import { CANCELLATION_POLICY, PRICE_NOTE } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
 import { roomSummary } from "@/lib/booking/roomSummary";
 
@@ -124,10 +124,17 @@ export default function ReviewStep({
       )}
 
       <section className="border border-gold/30 rounded-sm bg-white/50 p-5 sm:p-6 mb-6">
-        <div className="flex justify-between font-display text-xl text-navy mb-4">
+        {total.taxLabel && (
+          <div className="flex justify-between text-sm text-navy/80 mb-2">
+            <span>{total.taxLabel}</span>
+            <span>{formatCents(total.taxCents)}</span>
+          </div>
+        )}
+        <div className="flex justify-between font-display text-xl text-navy mb-1">
           <span>Total</span>
           <span>{formatCents(total.totalCents)}</span>
         </div>
+        <p className="text-sm text-navy/70 mb-4">{PRICE_NOTE}</p>
         {settings.paymentMode === "deposit" && (
           <p className="text-sm text-navy/70 mb-4">
             A deposit of {formatCents(amountDueNowCents)} is due now; the balance

@@ -7,7 +7,7 @@ export default function CulinaryFeature() {
       <div className="fade-photo relative aspect-[2/1] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%]">
         <Image
           src="/images/home/boosur-rib-steak.jpg"
-          alt="Grilled rib steaks from Boosur Meat & Deli"
+          alt="Grilled rib steaks"
           fill
           sizes="(max-width: 1023px) 100vw, 58vw"
           className="object-cover object-[60%_50%]"
@@ -25,6 +25,7 @@ export default function CulinaryFeature() {
               {CATERER.name}
             </span>
           </p>
+          <p className="mt-1 text-lg text-cream/90">Food prepared by {CATERER.preparedBy}</p>
           <p className="mt-3 max-w-md text-lg leading-relaxed text-cream/90">
             Gourmet meals for the whole Shabbos, and a tea room open 24 hours a
             day. Food is priced per person, so you book exactly what your family
@@ -32,18 +33,19 @@ export default function CulinaryFeature() {
           </p>
           <div className="mt-5 flex max-w-md items-center gap-4 border-t border-gold/60 pt-5">
             <Image
-              src="/images/home/minchas-chinuch-seal.png"
+              src="/images/home/svaliva-seal.png"
               alt=""
-              width={406}
-              height={354}
-              sizes="112px"
-              className="w-24 shrink-0 sm:w-28"
+              width={275}
+              height={166}
+              sizes="144px"
+              className="w-28 shrink-0 sm:w-36"
             />
             <p>
-              <span className="label block text-xs text-gold">Certified kosher by</span>{" "}
+              <span className="label block text-xs text-gold">Caterer certified by</span>{" "}
               <span className="font-display mt-1 block text-balance text-xl leading-snug text-white">
                 {CATERER.certifier}
-              </span>
+              </span>{" "}
+              <span className="mt-0.5 block text-sm text-cream/90">{CATERER.certifierTitle}</span>
             </p>
           </div>
         </div>

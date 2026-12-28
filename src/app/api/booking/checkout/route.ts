@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
-import { EVENT, HOLD_DURATION_MINUTES } from "@/lib/config";
+import { EVENT, HOLD_DURATION_MINUTES, PRICE_NOTE } from "@/lib/config";
 import { getSiteSettings } from "@/lib/data/priceTable";
 import { calculateBookingTotal } from "@/lib/booking/pricing";
 import { validateBooking } from "@/lib/booking/limits";
@@ -257,6 +257,9 @@ export async function POST(req: Request) {
       ? Math.min(settings.depositAmountCents * draft.rooms.length, total.totalCents)
       : total.totalCents;
 
+  // In full, the fee gets its own line on Stripe's page and receipt.
+  const feeCents = settings.paymentMode === "deposit" ? 0 : total.taxCents;
+
   try {
     const stripe = stripeClient();
     const session = await stripe.checkout.sessions.create({
@@ -271,12 +274,24 @@ export async function POST(req: Request) {
               description:
                 settings.paymentMode === "deposit"
                   ? `Deposit for ${draft.rooms.length} room(s). Balance due later.`
-                  : `${draft.rooms.length} room(s), ${EVENT.dateRangeGregorian}`,
+                  : `${draft.rooms.length} room(s), ${EVENT.dateRangeGregorian}. ${PRICE_NOTE}`,
             },
-            unit_amount: amountDueNowCents,
+            unit_amount: amountDueNowCents - feeCents,
           },
           quantity: 1,
         },
+        ...(feeCents > 0
+          ? [
+              {
+                price_data: {
+                  currency: "usd",
+                  product_data: { name: settings.tax.label },
+                  unit_amount: feeCents,
+                },
+                quantity: 1,
+              },
+            ]
+          : []),
       ],
       success_url: `${origin}/confirmation/${reference}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/book`,
