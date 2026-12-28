@@ -20,7 +20,7 @@ export default function GalleryPage() {
           controls
           playsInline
           preload="none"
-          poster="/images/gallery/tour-poster.jpg"
+          poster="/images/gallery/tour-cover.jpg"
           aria-label={`Video tour of the ${EVENT.venueName}`}
           className="mx-auto mt-8 aspect-video w-full max-w-5xl bg-navy sm:mt-12"
         >
