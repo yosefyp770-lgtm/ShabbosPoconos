@@ -16,19 +16,16 @@ test("a room starts empty, and Continue asks for a guest", async ({ page }) => {
   await expect(ask).toBeHidden();
 });
 
-test("a room takes any 4 adults and children, plus any number of babies", async ({ page }) => {
+test("a room takes any 6 adults and children, plus any number of babies", async ({ page }) => {
   await page.goto("/book");
-  await button(page, /^Increase Adults/).click();
-  for (let i = 0; i < 3; i++) await button(page, /^Increase Children/).click();
+  for (let i = 0; i < 2; i++) await button(page, /^Increase Adults/).click();
+  for (let i = 0; i < 4; i++) await button(page, /^Increase Children/).click();
   await expect(button(page, /^Increase Adults/)).toBeDisabled();
   await expect(button(page, /^Increase Children/)).toBeDisabled();
   for (let i = 0; i < 5; i++) await button(page, /^Increase Under 2/).click();
 
-  // A room needs no adult, and then takes 6 children.
-  await button(page, /^Decrease Adults/).click();
-  for (let i = 0; i < 3; i++) await button(page, /^Increase Children/).click();
-  await expect(button(page, /^Increase Children/)).toBeDisabled();
-  await expect(button(page, /^Increase Adults/)).toBeDisabled();
+  // A room needs no adult.
+  for (let i = 0; i < 2; i++) await button(page, /^Decrease Adults/).click();
   await button(page, /^Continue$/).click();
   await expect(page.getByRole("heading", { name: /your details/i })).toBeVisible();
 });

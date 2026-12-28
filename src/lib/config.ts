@@ -64,9 +64,7 @@ export type AgeCategory = keyof typeof AGE_CATEGORIES;
 /** Per-room guest limits, enforced server-side too. Under-2s are not limited. */
 export const ROOM_LIMITS = {
   /** Adults and children together, in any mix. */
-  maxGuestsPerRoom: 4,
-  /** When the room has no adults. */
-  maxChildrenWithoutAdult: 6,
+  maxGuestsPerRoom: 6,
 } as const;
 
 /** A new room starts empty, so guests add themselves. */

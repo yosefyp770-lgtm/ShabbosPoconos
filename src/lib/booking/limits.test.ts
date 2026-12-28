@@ -14,13 +14,11 @@ function room(overrides: Partial<RoomSelection>): RoomSelection {
   return { ...createDefaultRoomSelection(), adults: 2, children: 2, ...overrides };
 }
 
-describe("guest limits: 4 per room, or 6 children with no adult, under-2s not counted", () => {
+describe("guest limits: 6 per room, any mix, under-2s not counted", () => {
   it.each([
-    [4, 0],
-    [3, 1],
-    [2, 2],
-    [1, 3],
-    [0, 4],
+    [6, 0],
+    [2, 4],
+    [1, 5],
     [0, 6],
     [0, 1],
   ])("allows %i adults + %i children", (adults, children) => {
@@ -28,9 +26,8 @@ describe("guest limits: 4 per room, or 6 children with no adult, under-2s not co
   });
 
   it.each([
-    [5, 0],
-    [2, 3],
-    [1, 4],
+    [7, 0],
+    [2, 5],
     [0, 7],
   ])("rejects %i adults + %i children", (adults, children) => {
     const codes = validateRoom(room({ adults, children })).map((i) => i.code);
@@ -38,7 +35,7 @@ describe("guest limits: 4 per room, or 6 children with no adult, under-2s not co
   });
 
   it("doesn't limit under-2s, even in a full room", () => {
-    const r = room({ adults: 2, children: 2, under2: 5 });
+    const r = room({ adults: 2, children: 4, under2: 5 });
     expect(validateRoom(r)).toEqual([]);
     expect(canIncrement(r, "under2").ok).toBe(true);
   });
@@ -50,22 +47,12 @@ describe("guest limits: 4 per room, or 6 children with no adult, under-2s not co
 });
 
 describe("canIncrement / canDecrement", () => {
-  it("blocks a 5th person and points to another room", () => {
+  it("blocks a 7th person and points to another room", () => {
     for (const who of ["adults", "children"] as const) {
-      const result = canIncrement(room({ adults: 3, children: 1 }), who);
+      const result = canIncrement(room({ adults: 3, children: 3 }), who);
       expect(result.ok).toBe(false);
       if (!result.ok) expect(result.reason).toMatch(/add another room/i);
     }
-  });
-
-  it("takes 6 children without an adult, then no more of anyone", () => {
-    expect(canIncrement(room({ adults: 0, children: 5 }), "children").ok).toBe(true);
-    expect(canIncrement(room({ adults: 0, children: 6 }), "children").ok).toBe(false);
-  });
-
-  it("lets an adult join only while the room would stay within 4", () => {
-    expect(canIncrement(room({ adults: 0, children: 3 }), "adults").ok).toBe(true);
-    expect(canIncrement(room({ adults: 0, children: 4 }), "adults").ok).toBe(false);
   });
 
   it("allows removing the last adult, but not going below zero", () => {

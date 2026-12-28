@@ -12,17 +12,12 @@ export function countedGuests(room: RoomSelection): number {
   return room.adults + room.children;
 }
 
-/** How many adults and children fit: more when it's only children. */
-export function guestLimit(adults: number): number {
-  return adults === 0 ? ROOM_LIMITS.maxChildrenWithoutAdult : ROOM_LIMITS.maxGuestsPerRoom;
-}
-
 /** Can another guest of this category be added without breaking a limit? */
 export function canIncrement(
   room: RoomSelection,
   category: "adults" | "children" | "under2"
 ): { ok: true } | { ok: false; reason: string } {
-  const limit = guestLimit(category === "adults" ? room.adults + 1 : room.adults);
+  const limit = ROOM_LIMITS.maxGuestsPerRoom;
   if (category !== "under2" && countedGuests(room) >= limit) {
     return {
       ok: false,
@@ -58,7 +53,7 @@ export function validateRoom(room: RoomSelection): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
 
   const counted = countedGuests(room);
-  const limit = guestLimit(room.adults);
+  const limit = ROOM_LIMITS.maxGuestsPerRoom;
   if (counted > limit) {
     issues.push({
       roomLocalId: room.localId,

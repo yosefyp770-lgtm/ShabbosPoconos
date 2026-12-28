@@ -158,9 +158,8 @@ export default function RoomsStep({
               </div>
 
               <p className="pt-3 text-sm text-gold-dark">
-                Up to {ROOM_LIMITS.maxGuestsPerRoom} adults and children per
-                room, or up to {ROOM_LIMITS.maxChildrenWithoutAdult} children
-                with no adults, plus any babies under 2.{" "}
+                Up to {ROOM_LIMITS.maxGuestsPerRoom} people per room, plus any
+                babies under 2.{" "}
                 <button
                   type="button"
                   onClick={addRoom}
