@@ -11,6 +11,7 @@ export default function ActionButton({
   doneMessage,
   confirmMessage,
   className,
+  disabled = false,
 }: {
   action: (formData: FormData) => Promise<void>;
   fields: Record<string, string>;
@@ -20,6 +21,7 @@ export default function ActionButton({
   /** Asked before running, for anything that can't be undone. */
   confirmMessage?: string;
   className: string;
+  disabled?: boolean;
 }) {
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
@@ -44,8 +46,8 @@ export default function ActionButton({
       <button
         type="button"
         onClick={run}
-        disabled={pending}
-        className={`${className} disabled:cursor-wait disabled:opacity-50`}
+        disabled={pending || disabled}
+        className={`${className} disabled:cursor-not-allowed disabled:opacity-50`}
       >
         {pending ? pendingLabel : label}
       </button>

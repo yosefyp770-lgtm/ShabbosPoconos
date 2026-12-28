@@ -34,6 +34,9 @@ export const EVENT = {
   emailHref: "mailto:shabbospoconos@gmail.com",
 } as const;
 
+/** The admin 50% refund button stops working after this day (New York time). */
+export const LAST_REFUND_DAY = "2027-01-21";
+
 /** More than 7 days before Friday, January 29 means January 21 is the last day. */
 export const CANCELLATION_POLICY = {
   refund:

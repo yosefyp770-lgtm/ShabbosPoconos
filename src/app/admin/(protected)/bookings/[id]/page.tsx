@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import ActionButton from "@/components/admin/ActionButton";
+import RefundButtons from "@/components/admin/RefundButtons";
 import { getBookingById } from "@/lib/data/booking";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { formatCents } from "@/lib/booking/pricing";
+import { isHalfRefundOpen, keptCents } from "@/lib/booking/refunds";
 import { roomSummary } from "@/lib/booking/roomSummary";
 import type { RoomRow } from "@/lib/supabase/types";
 import {
@@ -29,9 +31,8 @@ export default async function AdminBookingDetailPage({
     .select("*")
     .returns<RoomRow[]>();
 
-  const totalPaid = booking.payments
-    .filter((p) => p.status !== "refunded")
-    .reduce((s, p) => s + p.amount_cents, 0);
+  const totalPaid = booking.payments.reduce((s, p) => s + keptCents(p), 0);
+  const halfRefundOpen = isHalfRefundOpen();
   const balance = Math.max(0, booking.total_cents - totalPaid);
 
   return (
@@ -136,17 +137,20 @@ export default async function AdminBookingDetailPage({
                 <td className="py-2">{new Date(p.created_at).toLocaleDateString()}</td>
                 <td className="py-2">{p.method}</td>
                 <td className="py-2">{formatCents(p.amount_cents)}</td>
-                <td className="py-2">{p.status}</td>
+                <td className="py-2">
+                  {p.status === "partially_refunded"
+                    ? `${formatCents(p.refunded_cents)} refunded`
+                    : p.status}
+                </td>
                 <td className="py-2">
                   {p.status === "paid" && p.stripe_payment_intent_id && (
-                    <ActionButton
+                    <RefundButtons
                       action={refundPayment}
-                      fields={{ bookingId: booking.id, paymentId: p.id }}
-                      label="Refund"
-                      pendingLabel="Refunding…"
-                      doneMessage="Refunded."
-                      confirmMessage={`Refund ${formatCents(p.amount_cents)} to ${booking.lead_first_name} ${booking.lead_last_name}? This can't be undone. The room stays booked unless you also cancel the booking.`}
-                      className="label text-[11px] text-red-700 underline underline-offset-4"
+                      bookingId={booking.id}
+                      paymentId={p.id}
+                      amountCents={p.amount_cents}
+                      guestName={`${booking.lead_first_name} ${booking.lead_last_name}`}
+                      halfRefundOpen={halfRefundOpen}
                     />
                   )}
                 </td>

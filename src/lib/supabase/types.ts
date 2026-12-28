@@ -138,6 +138,7 @@ export interface PaymentRow {
   id: string;
   booking_id: string;
   amount_cents: number;
+  refunded_cents: number;
   method: PaymentMethod;
   status: PaymentStatus;
   stripe_payment_intent_id: string | null;

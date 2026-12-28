@@ -1,4 +1,5 @@
 import "server-only";
+import { keptCents } from "@/lib/booking/refunds";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export interface DashboardStats {
@@ -53,20 +54,20 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 
   const { data: payments } = await db
     .from("payments")
-    .select("booking_id, amount_cents, status")
-    .returns<{ booking_id: string; amount_cents: number; status: string }[]>();
+    .select("booking_id, amount_cents, refunded_cents, status")
+    .returns<{ booking_id: string; amount_cents: number; refunded_cents: number; status: string }[]>();
 
   const paidByBooking = new Map<string, number>();
+  // Includes the half kept from cancelled bookings.
+  let collectedCents = 0;
   for (const p of payments ?? []) {
-    if (p.status === "refunded") continue;
-    paidByBooking.set(p.booking_id, (paidByBooking.get(p.booking_id) ?? 0) + p.amount_cents);
+    collectedCents += keptCents(p);
+    paidByBooking.set(p.booking_id, (paidByBooking.get(p.booking_id) ?? 0) + keptCents(p));
   }
 
-  let collectedCents = 0;
   let balanceDueCents = 0;
   for (const b of bookings ?? []) {
     const paid = paidByBooking.get(b.id) ?? 0;
-    collectedCents += paid;
     balanceDueCents += Math.max(0, b.total_cents - paid);
   }
 

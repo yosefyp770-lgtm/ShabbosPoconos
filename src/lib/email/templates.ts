@@ -1,6 +1,7 @@
 import { concertCodeFor } from "@/lib/concertCode";
 import { CANCELLATION_POLICY, EVENT } from "@/lib/config";
 import { formatCents } from "@/lib/booking/pricing";
+import { keptCents } from "@/lib/booking/refunds";
 import { roomSummary } from "@/lib/booking/roomSummary";
 import type { BookingWithDetails } from "@/lib/data/booking";
 
@@ -61,9 +62,7 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
   subject: string;
   html: string;
 } {
-  const totalPaid = booking.payments
-    .filter((p) => p.status !== "refunded")
-    .reduce((s, p) => s + p.amount_cents, 0);
+  const totalPaid = booking.payments.reduce((s, p) => s + keptCents(p), 0);
   const concertCode = concertCodeFor(booking);
   const balance = Math.max(0, booking.total_cents - totalPaid);
 

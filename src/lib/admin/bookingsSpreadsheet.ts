@@ -1,4 +1,5 @@
 import "server-only";
+import { keptCents } from "@/lib/booking/refunds";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export interface BookingSpreadsheetRow {
@@ -86,14 +87,14 @@ export async function getBookingsSpreadsheetRows(): Promise<BookingSpreadsheetRo
 
   const { data: payments } = await db
     .from("payments")
-    .select("booking_id, amount_cents, method, status")
-    .returns<{ booking_id: string; amount_cents: number; method: string; status: string }[]>();
+    .select("booking_id, amount_cents, refunded_cents, method, status")
+    .returns<{ booking_id: string; amount_cents: number; refunded_cents: number; method: string; status: string }[]>();
 
   const paymentsByBooking = new Map<string, { amount: number; methods: Set<string> }>();
   for (const p of payments ?? []) {
     if (p.status === "refunded") continue;
     const entry = paymentsByBooking.get(p.booking_id) ?? { amount: 0, methods: new Set<string>() };
-    entry.amount += p.amount_cents;
+    entry.amount += keptCents(p);
     entry.methods.add(p.method);
     paymentsByBooking.set(p.booking_id, entry);
   }

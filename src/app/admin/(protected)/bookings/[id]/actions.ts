@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getAdminUser, logAdminAction } from "@/lib/admin/auth";
+import { halfRefundCents, isHalfRefundOpen, keptCents } from "@/lib/booking/refunds";
 import { stripeClient, isStripeConfigured } from "@/lib/stripe";
 
 export async function updateLeadFields(formData: FormData) {
@@ -68,13 +69,11 @@ async function updatePaidStatus(bookingId: string) {
 
   const { data: payments } = await db
     .from("payments")
-    .select("amount_cents, status")
+    .select("amount_cents, refunded_cents, status")
     .eq("booking_id", bookingId)
-    .returns<{ amount_cents: number; status: string }[]>();
+    .returns<{ amount_cents: number; refunded_cents: number; status: string }[]>();
 
-  const totalPaid = (payments ?? [])
-    .filter((p) => p.status !== "refunded")
-    .reduce((s, p) => s + p.amount_cents, 0);
+  const totalPaid = (payments ?? []).reduce((s, p) => s + keptCents(p), 0);
   const b = booking as unknown as { total_cents: number; status: string } | null;
 
   if (b && b.status !== "cancelled") {
@@ -161,17 +160,23 @@ export async function refundPayment(formData: FormData) {
 
   const bookingId = String(formData.get("bookingId"));
   const paymentId = String(formData.get("paymentId"));
+  const half = formData.get("portion") === "half";
+  if (half && !isHalfRefundOpen()) {
+    throw new Error("The 50% refund period has ended.");
+  }
 
   const db = supabaseAdmin();
   const { data: payment } = await db
     .from("payments")
     .select("*")
     .eq("id", paymentId)
+    .eq("booking_id", bookingId)
     .maybeSingle()
-    .returns<{ id: string; stripe_payment_intent_id: string | null; amount_cents: number }[]>();
+    .returns<{ id: string; status: string; stripe_payment_intent_id: string | null; amount_cents: number }[]>();
 
   const p = payment as unknown as {
     id: string;
+    status: string;
     stripe_payment_intent_id: string | null;
     amount_cents: number;
   } | null;
@@ -180,17 +185,32 @@ export async function refundPayment(formData: FormData) {
     throw new Error("This payment has no associated Stripe charge to refund.");
   }
 
-  const stripe = stripeClient();
-  const refund = await stripe.refunds.create({ payment_intent: p.stripe_payment_intent_id });
+  if (p.status !== "paid") {
+    throw new Error("This payment was already refunded.");
+  }
 
-  await db
+  const refundedCents = half ? halfRefundCents(p.amount_cents) : p.amount_cents;
+  const stripe = stripeClient();
+  // The key makes a repeated click return the same refund, never a second one.
+  const refund = await stripe.refunds.create(
+    { payment_intent: p.stripe_payment_intent_id, amount: refundedCents },
+    { idempotencyKey: `refund-${half ? "half" : "full"}-${paymentId}` }
+  );
+
+  const { error } = await db
     .from("payments")
-    .update({ status: "refunded", stripe_refund_id: refund.id })
+    .update({
+      status: half ? "partially_refunded" : "refunded",
+      refunded_cents: refundedCents,
+      stripe_refund_id: refund.id,
+    })
     .eq("id", paymentId);
+  if (error) throw new Error(`Refund ${refund.id} went through but wasn't recorded.`);
   await updatePaidStatus(bookingId);
 
   await logAdminAction(admin.id, "refund_payment", "payment", paymentId, {
     refundId: refund.id,
+    refundedCents,
   });
   revalidatePath(`/admin/bookings/${bookingId}`);
 }
