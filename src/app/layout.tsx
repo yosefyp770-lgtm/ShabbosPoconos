@@ -40,7 +40,7 @@ const jost = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://shabbosinthepoconos.com"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://shabbospoconos.com"
   ),
   title: {
     default: `${EVENT.name} — ${EVENT.dateRangeGregorian}`,
