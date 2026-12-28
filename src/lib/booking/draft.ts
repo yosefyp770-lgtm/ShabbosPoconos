@@ -53,7 +53,7 @@ export const EMPTY_NOTES: BookingNotes = {
   guestNotes: "",
 };
 
-const STORAGE_KEY = "shabbos-poconos-booking-draft-v2";
+const STORAGE_KEY = "shabbos-poconos-booking-draft-v3";
 
 export function emptyGuestDetail(): GuestDetail {
   return { firstName: "", lastName: "", age: null };

@@ -11,7 +11,7 @@ import { createDefaultRoomSelection } from "./defaults";
 import type { RoomSelection } from "./types";
 
 function room(overrides: Partial<RoomSelection>): RoomSelection {
-  return { ...createDefaultRoomSelection(), ...overrides };
+  return { ...createDefaultRoomSelection(), adults: 2, children: 2, ...overrides };
 }
 
 describe("guest limits: 4 per room, any mix, under-2s not counted", () => {

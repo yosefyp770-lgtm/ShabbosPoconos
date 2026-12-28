@@ -49,10 +49,10 @@ export const ROOM_LIMITS = {
   maxGuestsPerRoom: 4,
 } as const;
 
-/** Default guests preselected when a room is added (Section 3). */
+/** A new room starts empty, so guests add themselves. */
 export const DEFAULT_GUESTS = {
-  adults: 2,
-  children: 2,
+  adults: 0,
+  children: 0,
   under2: 0,
 } as const;
 

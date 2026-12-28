@@ -13,6 +13,7 @@ async function toReview(page: Page) {
   await page.goto("/");
   await page.getByRole("link", { name: /book/i }).filter({ visible: true }).first().click();
   await expect(rooms(page)).toBeVisible();
+  await page.getByRole("button", { name: /^Increase Adults/ }).click();
   await next(page);
   await expect(details(page)).toBeVisible();
   await page.getByLabel("First name").fill("Test");

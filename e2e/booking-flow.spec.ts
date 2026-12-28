@@ -30,9 +30,9 @@ test.skip(
 test("a guest can book a room and pay with Stripe's test card", async ({ page }) => {
   await page.goto("/book");
 
-  // Step 1: Rooms & Guests — accept the default 2 adults / 2 children for
-  // the one default room, then continue.
+  // Step 1: Rooms & Guests — one adult in the one room, then continue.
   await expect(page.getByRole("heading", { name: /rooms.*guests/i })).toBeVisible();
+  await page.getByRole("button", { name: /^Increase Adults/ }).click();
   await page.getByRole("button", { name: /continue|next/i }).first().click();
 
   // Step 2: Your Details.

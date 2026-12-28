@@ -92,6 +92,7 @@ test.describe("keyboard operability", () => {
     page,
   }) => {
     await page.goto("/book");
+    await page.getByRole("button", { name: /^Increase Adults/ }).press("Enter");
     const continueButton = page.getByRole("button", { name: /continue|next/i }).first();
     await continueButton.focus();
     await expect(continueButton).toBeFocused();

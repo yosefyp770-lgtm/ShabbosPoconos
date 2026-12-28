@@ -1,20 +1,32 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+const button = (page: Page, name: RegExp) => page.getByRole("button", { name });
+
+test("a room starts empty, and Continue asks for a guest", async ({ page }) => {
+  await page.goto("/book");
+  for (const who of [/^Decrease Adults/, /^Decrease Children/, /^Decrease Under 2/]) {
+    await expect(button(page, who)).toBeDisabled();
+  }
+  const ask = page.getByText("Add at least one adult or child to this room.");
+  await expect(ask).toBeHidden();
+  await page.screenshot({ path: `test-results/empty-${test.info().project.name}.png` });
+  await button(page, /^Continue$/).click();
+  await expect(ask).toBeVisible();
+  await button(page, /^Increase Adults/).click();
+  await expect(ask).toBeHidden();
+});
 
 test("a room takes any 4 adults and children, plus any number of babies", async ({ page }) => {
   await page.goto("/book");
-  const button = (name: RegExp) => page.getByRole("button", { name });
-  await expect(button(/^Increase Adults/)).toBeDisabled();
-  await expect(button(/^Increase Children/)).toBeDisabled();
-  for (let i = 0; i < 5; i++) await button(/^Increase Under 2/).click();
+  await button(page, /^Increase Adults/).click();
+  for (let i = 0; i < 3; i++) await button(page, /^Increase Children/).click();
+  await expect(button(page, /^Increase Adults/)).toBeDisabled();
+  await expect(button(page, /^Increase Children/)).toBeDisabled();
+  for (let i = 0; i < 5; i++) await button(page, /^Increase Under 2/).click();
 
-  // Swap both adults for children: a room needs no adult.
-  await button(/^Decrease Adults/).click();
-  await button(/^Decrease Adults/).click();
-  await button(/^Increase Children/).click();
-  await button(/^Increase Children/).click();
-  await expect(button(/^Increase Children/)).toBeDisabled();
-  await expect(button(/^Decrease Adults/)).toBeDisabled();
-  await button(/^Continue$/).click();
+  // A room needs no adult.
+  await button(page, /^Decrease Adults/).click();
+  await button(page, /^Continue$/).click();
   await expect(page.getByRole("heading", { name: /your details/i })).toBeVisible();
 });
 
@@ -30,6 +42,7 @@ test("two connecting rooms can be requested once there are two rooms", async ({ 
   await ask.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `test-results/connecting-${test.info().project.name}.png` });
 
+  for (let i = 0; i < 3; i++) await button(page, /^Increase Adults/).nth(i).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel(/first name/i).fill("Test");
   await page.getByLabel(/last name/i).fill("Guest");

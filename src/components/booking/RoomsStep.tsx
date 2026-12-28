@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AGE_CATEGORIES, ROOM_LIMITS } from "@/lib/config";
 import {
   canDecrement,
@@ -32,6 +33,7 @@ export default function RoomsStep({
   onNext: () => void;
 }) {
   const roomType = settings.roomTypeDetails[0];
+  const [tried, setTried] = useState(false);
 
   function updateRoom(localId: string, patch: Partial<RoomSelection>) {
     onChange(rooms.map((r) => (r.localId === localId ? { ...r, ...patch } : r)));
@@ -45,7 +47,14 @@ export default function RoomsStep({
     onChange(withoutRoom(rooms, localId));
   }
 
-  const hasBlockingIssues = validationIssues.length > 0;
+  function handleNext() {
+    if (validationIssues.length === 0) return onNext();
+    setTried(true);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document
+      .getElementById(`room-${validationIssues[0].roomLocalId}`)
+      ?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  }
 
   return (
     <div>
@@ -53,16 +62,20 @@ export default function RoomsStep({
         Rooms &amp; Guests
       </h1>
       <p className="text-navy/60 text-sm mb-6">
-        Add the rooms your family needs. Each room starts with 2 adults and 2
-        children — adjust as you like.
+        Add everyone who&apos;s coming, room by room.
       </p>
 
       <div className="space-y-6">
         {rooms.map((room, index) => {
-          const roomIssues = validationIssues.filter((i) => i.roomLocalId === room.localId);
+          // An empty room is where everyone starts, so it's only pointed out
+          // after pressing Continue.
+          const roomIssues = validationIssues.filter(
+            (i) => i.roomLocalId === room.localId && (tried || i.code !== "empty_room")
+          );
           return (
             <div
               key={room.localId}
+              id={`room-${room.localId}`}
               className="border border-gold/30 rounded-sm bg-white/50 p-5 sm:p-6"
             >
               <div className="flex items-center justify-between mb-2">
@@ -121,20 +134,7 @@ export default function RoomsStep({
                 />
               </div>
 
-              <p className="pb-3 text-sm text-gold-dark">
-                Up to {ROOM_LIMITS.maxGuestsPerRoom} adults and children per
-                room, plus any babies under 2.{" "}
-                <button
-                  type="button"
-                  onClick={addRoom}
-                  className="min-h-11 font-medium underline underline-offset-4 hover:text-navy"
-                >
-                  Add another room
-                </button>{" "}
-                for more people.
-              </p>
-
-              <div className="mt-2 flex flex-wrap gap-x-8 gap-y-1 border-t border-gold/30 pt-3">
+              <div className="flex flex-wrap gap-x-4 border-b sm:gap-x-8 border-gold/15 pb-1">
                 <Stepper
                   small
                   label="Crib"
@@ -157,8 +157,21 @@ export default function RoomsStep({
                 />
               </div>
 
+              <p className="pt-3 text-sm text-gold-dark">
+                Up to {ROOM_LIMITS.maxGuestsPerRoom} adults and children per
+                room, plus any babies under 2.{" "}
+                <button
+                  type="button"
+                  onClick={addRoom}
+                  className="min-h-11 font-medium underline underline-offset-4 hover:text-navy"
+                >
+                  Add another room
+                </button>{" "}
+                for more people.
+              </p>
+
               {roomIssues.length > 0 && (
-                <div className="mt-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
+                <div role="alert" className="mt-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
                   {roomIssues.map((i) => (
                     <p key={i.code}>{i.message}</p>
                   ))}
@@ -182,9 +195,8 @@ export default function RoomsStep({
       <div className="mt-8 flex justify-end">
         <button
           type="button"
-          onClick={onNext}
-          disabled={hasBlockingIssues}
-          className="label text-sm bg-gold text-navy font-semibold px-10 py-4 rounded-sm hover:bg-gold-soft transition-colors min-h-11 disabled:opacity-40 disabled:cursor-not-allowed"
+          onClick={handleNext}
+          className="label text-sm bg-gold text-navy font-semibold px-10 py-4 rounded-sm hover:bg-gold-soft transition-colors min-h-11"
         >
           Continue
         </button>
