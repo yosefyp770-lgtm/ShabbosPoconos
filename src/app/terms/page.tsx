@@ -21,11 +21,7 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-xl text-navy mb-2">How to cancel</h2>
           <p>
-            Text or WhatsApp us at{" "}
-            <a href={EVENT.whatsappHref} className="whitespace-nowrap underline underline-offset-4">
-              {EVENT.phone}
-            </a>{" "}
-            or email{" "}
+            Email us at{" "}
             <a href={EVENT.emailHref} className="underline underline-offset-4">
               {EVENT.email}
             </a>

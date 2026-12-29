@@ -3,7 +3,6 @@ import { keptCents } from "@/lib/booking/refunds";
 import { notFound } from "next/navigation";
 import ConcertOffer from "@/components/confirmation/ConcertOffer";
 import RefreshUntilPaid from "@/components/confirmation/RefreshUntilPaid";
-import TextOrWhatsApp from "@/components/TextOrWhatsApp";
 import { concertCodeFor } from "@/lib/concertCode";
 import { EVENT, PRICE_NOTE } from "@/lib/config";
 import { getBookingByReference } from "@/lib/data/booking";
@@ -115,8 +114,7 @@ export default async function ConfirmationPage({
       </div>
 
       <p className="text-center text-sm text-navy/60 mt-10">
-        Questions about your booking? <TextOrWhatsApp linkClassName="underline underline-offset-4" />, or
-        email{" "}
+        Questions about your booking? Email{" "}
         <a href={EVENT.emailHref} className="underline underline-offset-4">
           {EVENT.email}
         </a>

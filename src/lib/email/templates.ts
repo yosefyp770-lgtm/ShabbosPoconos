@@ -39,7 +39,7 @@ function layout(title: string, bodyHtml: string, bannerHtml = ""): string {
             <tr>
               <td style="padding:20px 28px;background:#F1EDE4;text-align:center;font-size:12px;color:#755F2E;">
                 ${EVENT.venueName}, ${EVENT.venueRegion} &middot; ${EVENT.dateRangeGregorian}<br/>
-                Text or WhatsApp ${EVENT.phone} &middot; ${EVENT.email}
+                ${EVENT.email}
               </td>
             </tr>
             ${bannerHtml}
@@ -99,7 +99,7 @@ export function guestConfirmationEmail(booking: BookingWithDetails, flagged: boo
     ${balance > 0 ? `<br/><strong>Balance Due:</strong> ${formatCents(balance)}` : ""}<br/>
     <span style="font-size:12px;color:#755F2E;">${PRICE_NOTE}</span></p>
     <p style="font-size:14px;"><strong>Cancellations:</strong> ${CANCELLATION_POLICY.refund} ${CANCELLATION_POLICY.lastDay} ${CANCELLATION_POLICY.after}</p>
-    <p style="font-size:14px;">Questions? Text or WhatsApp us at ${EVENT.phone}, or reply to this email.</p>
+    <p style="font-size:14px;">Questions? Email us at ${EVENT.email}, or reply to this email.</p>
     ${flagged ? `<p style="font-size:12px;color:#755F2E;">Our team is confirming your exact room number and will follow up shortly.</p>` : ""}
   `;
 

@@ -27,10 +27,6 @@ export const EVENT = {
     { title: "Babysitting & Day Camp", icon: "blocks" },
   ],
   email: "shabbospoconos@gmail.com",
-  /** For texts and WhatsApp messages, not calls. */
-  phone: "929-888-5757",
-  textHref: "sms:+19298885757",
-  whatsappHref: "https://wa.me/19298885757",
   emailHref: "mailto:shabbospoconos@gmail.com",
 } as const;
 

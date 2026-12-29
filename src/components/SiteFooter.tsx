@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { EVENT } from "@/lib/config";
-import TextOrWhatsApp from "./TextOrWhatsApp";
 
 export default function SiteFooter() {
   return (
@@ -18,9 +17,6 @@ export default function SiteFooter() {
           </p>
         </div>
         <div className="label text-xs">
-          <p className="flex min-h-11 flex-wrap items-center gap-x-1.5">
-            <TextOrWhatsApp linkClassName="inline-flex min-h-11 items-center hover:text-gold" />
-          </p>
           <a
             href={EVENT.emailHref}
             className="flex items-center min-h-11 py-2 normal-case tracking-normal hover:text-gold"

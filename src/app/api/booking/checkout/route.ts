@@ -54,8 +54,8 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error:
-          "New bookings and payments pause for Shabbos and Yom Tov. Please come back after, or text or WhatsApp us at " +
-          EVENT.phone +
+          "New bookings and payments pause for Shabbos and Yom Tov. Please come back after, or email us at " +
+          EVENT.email +
           ".",
       },
       { status: 403 }
@@ -75,7 +75,7 @@ export async function POST(req: Request) {
 
   if (isLiveKeyLocked()) {
     return NextResponse.json(
-      { error: `Online payment isn't open yet. Please text or WhatsApp us at ${EVENT.phone}.` },
+      { error: `Online payment isn't open yet. Please email us at ${EVENT.email}.` },
       { status: 503 }
     );
   }
@@ -114,8 +114,8 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            "Sorry — we no longer have enough rooms available for this booking. Please reduce the number of rooms, or text or WhatsApp us at " +
-            EVENT.phone +
+            "Sorry — we no longer have enough rooms available for this booking. Please reduce the number of rooms, or email us at " +
+            EVENT.email +
             ".",
         },
         { status: 409 }
