@@ -39,6 +39,8 @@ export const PRICE_NOTE = "Prices include taxes and hotel fees.";
 
 export const FOOD = {
   hostedBy: "The Bushkill Inn",
+  /** The inn's certification, confirmed by the organizer. */
+  hostedByHashgocho: "Rabbi Shlomo Halevi Appel, Av Beis Din of Hadras Kodesh Svaliva",
   preparedBy: "Boosur Meat & Deli",
   /** Boosur's own certification. */
   preparedByHashgocho: "BADATZ Minchas Chinuch Tartikov",

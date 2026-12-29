@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     q: "What is the hashgocho?",
-    a: `${FOOD.hostedBy}'s facilities are under the inn's own hashgocho. ${FOOD.preparedBy} is under the hashgocho of ${FOOD.preparedByHashgocho}.`,
+    a: `${FOOD.hostedBy}'s facilities are under the hashgocho of ${FOOD.hostedByHashgocho}. ${FOOD.preparedBy} is under the hashgocho of ${FOOD.preparedByHashgocho}.`,
   },
   {
     q: "What ages count as adults, children, and under 2?",
