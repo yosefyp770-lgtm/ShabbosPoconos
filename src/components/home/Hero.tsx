@@ -31,8 +31,10 @@ export default function Hero() {
           <div className="relative z-10 mt-5 px-4 sm:mt-6">
             <p className="label text-base sm:text-xl">Jan 29 – 31, 2027</p>
             <p className="label mt-1 text-sm sm:text-lg">{EVENT.dateRangeHebrew}</p>
-            <p className="font-display mt-3 text-xl font-bold text-white sm:text-3xl">
-              {EVENT.venueName} &bull; {EVENT.venueRegion}
+            <p className="font-display mt-3 text-xl leading-tight font-bold text-white sm:text-3xl sm:leading-tight lg:text-[1.4rem] xl:text-[1.7rem]">
+              Bushkill Conference Center
+              <br />
+              Pocono Mountains
             </p>
             <p className="font-accent mt-1 text-base sm:text-xl">{EVENT.parsha}</p>
             <Link href="/book" className="btn-gold mt-6 max-md:hidden">
