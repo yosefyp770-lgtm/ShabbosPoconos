@@ -27,7 +27,12 @@ export default function CulinaryFeature() {
               {FOOD.hostedBy}
             </span>
           </p>
-          <p className="mt-2 text-lg text-cream/90">Food prepared by {FOOD.preparedBy}</p>
+          <p className="mt-3 text-cream/90">
+            <span className="font-accent block text-xl">Food prepared by</span>{" "}
+            <span className="font-display mt-1 block text-2xl text-white sm:text-3xl">
+              {FOOD.preparedBy}
+            </span>
+          </p>
           <div className="mt-5 max-w-md space-y-2 border-t border-gold/60 pt-5 text-lg leading-relaxed text-cream/90">
             <p>Enjoy gourmet meals from Friday To&apos;ameha until after Sunday brunch.</p>
             <p>Our tea room is open 24 hours a day.</p>
