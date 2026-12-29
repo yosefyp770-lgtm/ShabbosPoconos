@@ -95,6 +95,8 @@ export default function RoomsStep({
               <p className="text-sm text-navy/60 mb-2">
                 {shortPrice(roomType?.roomPriceCents ?? 0)} for the weekend, plus
                 food per person. {PRICE_NOTE}
+                {settings.tax.mode === "percent" &&
+                  ` A ${settings.tax.value}% ${settings.tax.label.toLowerCase()} is added to your total.`}
               </p>
 
               <div className="divide-y divide-gold/15">

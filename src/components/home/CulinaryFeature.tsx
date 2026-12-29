@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CATERER } from "@/lib/config";
+import { FOOD } from "@/lib/config";
 
 export default function CulinaryFeature() {
   return (
@@ -15,38 +15,22 @@ export default function CulinaryFeature() {
       </div>
       <div className="relative mx-auto flex max-w-6xl items-center px-5 pb-10 pt-3 sm:px-6 lg:py-10">
         <div className="lg:w-[50%]">
-          <p className="font-accent text-2xl text-cream">Gourmet</p>
-          <h2 className="font-title mt-1 text-[2.5rem] text-gold sm:text-6xl lg:text-[3.4rem]">
-            Culinary Experience
+          <h2>
+            <span className="font-accent block text-2xl text-cream">A Gourmet</span>{" "}
+            <span className="font-title mt-1 block text-[2.5rem] text-gold sm:text-6xl lg:text-[3.4rem]">
+              Culinary Experience
+            </span>
           </h2>
-          <p className="mt-3 text-cream/90">
-            <span className="font-accent text-xl">catered by</span>{" "}
-            <span className="font-display whitespace-nowrap text-2xl text-white sm:text-3xl">
-              {CATERER.name}
+          <p className="mt-4 text-cream/90">
+            <span className="font-accent block text-xl">Hosted and served by</span>{" "}
+            <span className="font-display mt-1 block text-2xl text-white sm:text-3xl">
+              {FOOD.hostedBy}
             </span>
           </p>
-          <p className="mt-1 text-lg text-cream/90">Food prepared by {CATERER.preparedBy}</p>
-          <p className="mt-3 max-w-md text-lg leading-relaxed text-cream/90">
-            Gourmet meals for the whole Shabbos, and a tea room open 24 hours a
-            day. Food is priced per person, so you book exactly what your family
-            needs.
-          </p>
-          <div className="mt-5 flex max-w-md items-center gap-4 border-t border-gold/60 pt-5">
-            <Image
-              src="/images/home/svaliva-seal.png"
-              alt=""
-              width={275}
-              height={166}
-              sizes="144px"
-              className="w-28 shrink-0 sm:w-36"
-            />
-            <p>
-              <span className="label block text-xs text-gold">Caterer certified by</span>{" "}
-              <span className="font-display mt-1 block text-balance text-xl leading-snug text-white">
-                {CATERER.certifier}
-              </span>{" "}
-              <span className="mt-0.5 block text-sm text-cream/90">{CATERER.certifierTitle}</span>
-            </p>
+          <p className="mt-2 text-lg text-cream/90">Food prepared by {FOOD.preparedBy}</p>
+          <div className="mt-5 max-w-md space-y-2 border-t border-gold/60 pt-5 text-lg leading-relaxed text-cream/90">
+            <p>Enjoy gourmet meals from Friday To&apos;ameha until after Sunday brunch.</p>
+            <p>Our tea room is open 24 hours a day.</p>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ export async function updateSettings(formData: FormData) {
       cot_cents: Math.round(Number(formData.get("cot")) * 100),
       tax_mode: String(formData.get("taxMode")),
       tax_value: Number(formData.get("taxValue")) || 0,
-      tax_label: String(formData.get("taxLabel") || "Taxes & Fees"),
+      tax_label: String(formData.get("taxLabel") || "Booking fee"),
       payment_mode: String(formData.get("paymentMode")),
       deposit_amount_cents: Math.round(Number(formData.get("depositAmount")) * 100),
       bookings_open: formData.get("bookingsOpen") === "on",

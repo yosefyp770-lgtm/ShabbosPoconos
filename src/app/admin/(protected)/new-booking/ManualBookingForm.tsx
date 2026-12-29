@@ -51,7 +51,7 @@ export default function ManualBookingForm({ settings }: { settings: SiteSettings
   const [success, setSuccess] = useState<string | null>(null);
 
   const total = useMemo(
-    () => calculateBookingTotal(rooms, settings.priceTable),
+    () => calculateBookingTotal(rooms, settings.priceTable, settings.tax),
     [rooms, settings]
   );
   const finalTotal = Math.max(0, total.totalCents - discountCents);
@@ -308,8 +308,14 @@ export default function ManualBookingForm({ settings }: { settings: SiteSettings
         <h2 className="font-display text-lg text-navy mb-3">Total</h2>
         <div className="flex justify-between text-sm mb-1">
           <span>Subtotal</span>
-          <span>{formatCents(total.totalCents)}</span>
+          <span>{formatCents(total.subtotalCents)}</span>
         </div>
+        {total.taxLabel && (
+          <div className="flex justify-between text-sm mb-1">
+            <span>{total.taxLabel}</span>
+            <span>{formatCents(total.taxCents)}</span>
+          </div>
+        )}
         {discountCents > 0 && (
           <div className="flex justify-between text-sm mb-1 text-gold-dark">
             <span>Discount</span>

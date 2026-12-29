@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CANCELLATION_POLICY, CATERER, PRICE_NOTE } from "@/lib/config";
+import { CANCELLATION_POLICY, FOOD, PRICE_NOTE } from "@/lib/config";
 
 const FAQS = [
   {
@@ -8,15 +8,15 @@ const FAQS = [
   },
   {
     q: "Are taxes and hotel fees included?",
-    a: `Yes. ${PRICE_NOTE}`,
+    a: `Yes. ${PRICE_NOTE} The only addition is a booking fee, which you see in your total before you pay.`,
   },
   {
-    q: "Who is the caterer?",
-    a: `${CATERER.name}. The food is prepared by ${CATERER.preparedBy}.`,
+    q: "Who is making the food?",
+    a: `The food is prepared by ${FOOD.preparedBy}, and hosted and served by ${FOOD.hostedBy}.`,
   },
   {
-    q: "What is the kosher certification?",
-    a: `The caterer, ${CATERER.name}, is under the kosher supervision of ${CATERER.certifier}, ${CATERER.certifierTitle}.`,
+    q: "What is the hashgocho?",
+    a: `${FOOD.hostedBy}'s facilities are under the inn's own hashgocho. ${FOOD.preparedBy} is under the hashgocho of ${FOOD.preparedByHashgocho}.`,
   },
   {
     q: "What ages count as adults, children, and under 2?",

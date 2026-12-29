@@ -37,12 +37,11 @@ export const EVENT = {
 /** Shown wherever guests see prices. */
 export const PRICE_NOTE = "Prices include taxes and hotel fees.";
 
-export const CATERER = {
-  name: "Mendy Fischer Catering",
+export const FOOD = {
+  hostedBy: "The Bushkill Inn",
   preparedBy: "Boosur Meat & Deli",
-  /** The certification is the caterer's. */
-  certifier: "Rabbi Shlomo Halevi Appel",
-  certifierTitle: "Av Beis Din of Hadras Kodesh Svaliva",
+  /** Boosur's own certification. */
+  preparedByHashgocho: "BADATZ Minchas Chinuch Tartikov",
 } as const;
 
 /** The admin 50% refund button stops working after this day (New York time). */
