@@ -16,6 +16,7 @@ export async function getAdminUser(): Promise<AdminUserRow | null> {
     .from("admin_users")
     .select("*")
     .eq("id", user.id)
+    .eq("is_active", true)
     .maybeSingle()
     .returns<AdminUserRow[]>();
 

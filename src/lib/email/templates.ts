@@ -147,3 +147,18 @@ export function organizerNoticeEmail(booking: BookingWithDetails): {
     html: layout("New Booking", body),
   };
 }
+
+/** Sent to someone new on the admin panel, or when they need a new password. */
+export function adminPasswordEmail(name: string, url: string) {
+  return {
+    subject: `Your ${EVENT.name} admin login`,
+    html: layout(
+      "Your admin login",
+      `<p style="font-size:14px;">Hi ${escapeHtml(name)},</p>
+    <p style="font-size:14px;">Use this button to choose your password for the ${EVENT.name} admin panel. It works once, and for one hour.</p>
+    <p style="margin:24px 0;"><a href="${escapeHtml(url)}" style="display:inline-block;padding:14px 28px;background:#C69C56;color:#0D0E3C;font-size:14px;font-weight:bold;text-decoration:none;">Choose your password</a></p>
+    <p style="font-size:14px;">After that, sign in with this email address at shabbospoconos.com/admin.</p>
+    <p style="font-size:14px;">If you weren't expecting this, you can ignore it.</p>`
+    ),
+  };
+}

@@ -152,6 +152,7 @@ export interface AdminUserRow {
   id: string;
   display_name: string;
   role: "organizer" | "owner";
+  is_active: boolean;
   created_at: string;
 }
 

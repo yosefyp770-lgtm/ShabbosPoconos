@@ -26,7 +26,7 @@ export default async function ProtectedAdminLayout({
 
   return (
     <div className="min-h-screen bg-cream">
-      <AdminNav displayName={admin.display_name} />
+      <AdminNav displayName={admin.display_name} isOwner={admin.role === "owner"} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6">{children}</div>
     </div>
   );

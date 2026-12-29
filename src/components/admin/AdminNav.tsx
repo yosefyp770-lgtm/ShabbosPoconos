@@ -14,9 +14,16 @@ const LINKS = [
   { href: "/admin/settings", label: "Settings" },
 ];
 
-export default function AdminNav({ displayName }: { displayName: string }) {
+export default function AdminNav({
+  displayName,
+  isOwner,
+}: {
+  displayName: string;
+  isOwner: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
+  const links = isOwner ? [...LINKS, { href: "/admin/admins", label: "Logins" }] : LINKS;
 
   async function handleLogout() {
     await supabaseBrowser().auth.signOut();
@@ -31,7 +38,7 @@ export default function AdminNav({ displayName }: { displayName: string }) {
           Admin
         </Link>
         <nav className="flex gap-1 overflow-x-auto text-xs label">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
